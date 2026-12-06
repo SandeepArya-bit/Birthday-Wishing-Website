@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Pooja 🎂💖 — Sign Language & Watch Gift Card</title>
+    <title>Happy Birthday Pooja 🎂😊 — Sign Language & Watch Gift Card</title>
     
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -153,34 +153,55 @@
 
     <!-- STICKY / FLOATING COMPACT TOP NAVIGATION BAR (Mobile & Laptop Friendly) -->
     <header class="sticky top-0 z-40 w-full bg-cream/85 backdrop-blur-md border-b border-cardBorder/80">
-        <div class="max-w-[960px] mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+        <div class="max-w-[960px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
             <!-- Brand Title -->
             <button type="button" onclick="switchPage(1)" class="flex items-center gap-1.5 text-left group">
                 <span class="text-lg sm:text-xl">🎂</span>
                 <span class="font-serif font-bold text-base sm:text-lg text-charcoal tracking-tight group-hover:text-roseDeep transition">
-                    For Sister Pooja <span class="text-roseGold">💖</span>
+                    For Sister Pooja <span class="text-roseGold">😊</span>
                 </span>
             </button>
 
-            <!-- Clean 2-Tab Pill Switcher -->
-            <nav aria-label="Birthday Gift Card Pages" class="inline-flex items-center bg-blushBg p-1 rounded-full border border-cardBorder shadow-2xs">
-                <button 
-                    type="button" 
-                    id="tab-btn-1" 
-                    onclick="switchPage(1)" 
-                    class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap"
-                >
-                    1. Sign Wish 🤟
-                </button>
-                <button 
-                    type="button" 
-                    id="tab-btn-2" 
-                    onclick="switchPage(2)" 
-                    class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap"
-                >
-                    2. Watch Gift ⌚
-                </button>
-            </nav>
+            <!-- Right Controls: ISL/ASL Toggle + Clean 2-Tab Pill Switcher -->
+            <div class="flex items-center gap-2">
+                <div class="inline-flex bg-cream p-0.5 rounded-full border border-cardBorder" role="group" aria-label="Header Sign Language Toggle">
+                    <button 
+                        type="button" 
+                        id="header-mode-asl" 
+                        onclick="setSignMode('ASL')" 
+                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white"
+                    >
+                        ASL
+                    </button>
+                    <button 
+                        type="button" 
+                        id="header-mode-isl" 
+                        onclick="setSignMode('ISL')" 
+                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal"
+                    >
+                        ISL
+                    </button>
+                </div>
+
+                <nav aria-label="Birthday Gift Card Pages" class="inline-flex items-center bg-blushBg p-1 rounded-full border border-cardBorder shadow-2xs">
+                    <button 
+                        type="button" 
+                        id="tab-btn-1" 
+                        onclick="switchPage(1)" 
+                        class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap"
+                    >
+                        1. Sign Wish 🤟
+                    </button>
+                    <button 
+                        type="button" 
+                        id="tab-btn-2" 
+                        onclick="switchPage(2)" 
+                        class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap"
+                    >
+                        2. Watch Gift ⌚
+                    </button>
+                </nav>
+            </div>
         </div>
     </header>
 
@@ -188,7 +209,7 @@
     <main class="w-full max-w-[960px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
 
         <!-- ===================================================================== -->
-        <!-- PAGE 1: SIGN LANGUAGE BIRTHDAY WISH                                   -->
+        <!-- PAGE 1: FULL SIGN LANGUAGE BIRTHDAY WISH ("HAPPY BIRTHDAY POOJA")    -->
         <!-- ===================================================================== -->
         <section id="page-1" class="glass-card rounded-[1.75rem] sm:rounded-[2.25rem] border border-cardBorder overflow-hidden page-transition">
             <!-- Top Rose-Gold Shimmer Bar -->
@@ -199,21 +220,21 @@
                 <!-- 1. Hero Greeting Header -->
                 <div class="text-center space-y-3 max-w-2xl mx-auto">
                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldSoft border border-goldFoil/30 text-xs font-semibold tracking-wider uppercase text-charcoal">
-                        ✨ Happy Birthday Sister ✨
+                        ✨ Happy Birthday Pooja in Sign Language 🤟😊
                     </span>
-                    <h1 style="font-size: clamp(1.95rem, 4.5vw, 3.15rem);" class="font-serif font-bold text-charcoal leading-[1.15] tracking-tight">
-                        Happy Birthday, <span class="italic text-roseDeep">Pooja!</span> 🎂🥳
+                    <h1 style="font-size: clamp(1.85rem, 4.4vw, 3.1rem);" class="font-serif font-bold text-charcoal leading-[1.15] tracking-tight">
+                        Happy Birthday, <span class="italic text-roseDeep">Pooja!</span> 🎂🎉😊
                     </h1>
-                    <p style="font-size: clamp(0.95rem, 2vw, 1.1rem);" class="text-mutedText leading-relaxed">
-                        Wishing the sweetest sister endless smiles 😊, love 💖, and happiness 🌸. Here is your beautiful name spelled out in Sign Language! 🤟✨
+                    <p style="font-size: clamp(0.95rem, 2vw, 1.08rem);" class="text-mutedText leading-relaxed">
+                        The entire phrase <strong class="text-charcoal">“HAPPY BIRTHDAY POOJA”</strong> spelled out in Sign Language for our cheerful sister! 🌟👯‍♀️✨
                     </p>
                 </div>
 
-                <!-- 2. Interactive Sign Language Card for P - O - O - J - A -->
-                <div class="bg-blushBg/75 rounded-3xl border border-cardBorder p-5 sm:p-8 space-y-6">
+                <!-- 2. Featured Sign Language Stage for FULL PHRASE "HAPPY BIRTHDAY POOJA" -->
+                <div class="bg-blushBg/75 rounded-3xl border border-cardBorder p-4 sm:p-8 space-y-6">
                     
-                    <!-- Controls Header: ASL / ISL Toggle & Auto-Play Button -->
-                    <div class="flex flex-wrap items-center justify-between gap-3">
+                    <!-- Controls Header: ASL / ISL Toggle, Full Phrase Auto-Spell, Play/Pause, Replay & Speed -->
+                    <div class="flex flex-wrap items-center justify-between gap-2.5">
                         <div class="inline-flex bg-cream p-1 rounded-full border border-cardBorder" role="group" aria-label="Sign Language Mode">
                             <button 
                                 type="button" 
@@ -233,18 +254,49 @@
                             </button>
                         </div>
 
-                        <button 
-                            type="button" 
-                            id="autoplay-toggle-btn" 
-                            onclick="toggleAutoSpell()" 
-                            class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs transition active:scale-95"
-                        >
-                            <span id="autoplay-icon">⏸️</span>
-                            <span id="autoplay-label">Auto-Playing</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <button 
+                                type="button" 
+                                onclick="autoSpellFullPhrase()" 
+                                class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs font-semibold shadow-2xs transition active:scale-95"
+                            >
+                                <span>🤟</span>
+                                <span>Auto-Spell Full Phrase</span>
+                            </button>
+
+                            <button 
+                                type="button" 
+                                id="play-pause-btn" 
+                                onclick="togglePlayPause()" 
+                                class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs transition active:scale-95"
+                            >
+                                <span id="play-pause-icon">⏸️</span>
+                                <span id="play-pause-label">Pause</span>
+                            </button>
+
+                            <button 
+                                type="button" 
+                                onclick="replayPhrase()" 
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs transition active:scale-95"
+                            >
+                                <span>🔁</span>
+                                <span>Replay</span>
+                            </button>
+
+                            <button 
+                                type="button" 
+                                id="speed-toggle-btn" 
+                                onclick="cycleSignSpeed()" 
+                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 border border-goldFoil/30 text-xs font-bold text-charcoal transition active:scale-95"
+                                title="Toggle spelling speed"
+                            >
+                                <span>⚡</span>
+                                <span id="speed-label">1.0x</span>
+                            </button>
+                        </div>
                     </div>
 
-                    <!-- Center Stage: Clean Vector Hand Illustration + Big Letter Indicator -->
+                    <!-- Center Stage: Clean Vector Hand Illustration + Big Letter & Word Indicator -->
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-cream rounded-2xl border border-cardBorder/80 p-5 sm:p-7">
                         
                         <!-- Clean Anatomical Vector Hand Canvas -->
@@ -254,67 +306,71 @@
                             </div>
                         </div>
 
-                        <!-- Big Letter Indicator & Plain-English Step Instruction -->
+                        <!-- Big Letter Indicator, Current Word & Plain-English Step Instruction -->
                         <div class="md:col-span-6 text-center md:text-left space-y-3">
-                            <div class="inline-flex items-center gap-2.5">
+                            <div class="inline-flex items-center gap-3">
                                 <span id="active-letter-badge" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-roseGold text-white font-serif text-3xl sm:text-4xl font-bold flex items-center justify-center shadow-sm">
-                                    P
+                                    H
                                 </span>
                                 <div class="text-left">
-                                    <p class="text-[11px] uppercase tracking-widest text-goldFoil font-bold">Letter <span id="letter-step-num">1</span> of 5</p>
-                                    <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Signing “<span id="active-letter-word">P</span>”</p>
+                                    <p class="text-[11px] uppercase tracking-widest text-goldFoil font-bold">
+                                        Word: <span id="active-word-label" class="text-roseDeep">HAPPY</span> • Step <span id="letter-step-num">1</span> of <span id="letter-total-num">17</span>
+                                    </p>
+                                    <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Signing “<span id="active-letter-word">H</span>”</p>
                                 </div>
                             </div>
 
                             <p id="sign-step-instruction" class="text-sm sm:text-base text-charcoal/90 font-medium leading-relaxed bg-blushBg/60 rounded-xl p-3.5 border border-cardBorder/70">
-                                P — Point index & middle fingers down with thumb between 😊
+                                H — Extend index & middle fingers together horizontally 😊
                             </p>
                         </div>
                     </div>
 
-                    <!-- 5 Clickable Letter Pills: [ P ] [ O ] [ O ] [ J ] [ A ] -->
-                    <div class="flex flex-col items-center space-y-2">
-                        <div class="flex items-center justify-center gap-2 sm:gap-3" role="group" aria-label="Spell P O O J A">
-                            <button type="button" onclick="selectLetterIndex(0)" id="pill-0" class="letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-roseGold text-white scale-105 shadow-sm">P</button>
-                            <button type="button" onclick="selectLetterIndex(1)" id="pill-1" class="letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-cream text-charcoal border border-cardBorder hover:border-roseGold">O</button>
-                            <button type="button" onclick="selectLetterIndex(2)" id="pill-2" class="letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-cream text-charcoal border border-cardBorder hover:border-roseGold">O</button>
-                            <button type="button" onclick="selectLetterIndex(3)" id="pill-3" class="letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-cream text-charcoal border border-cardBorder hover:border-roseGold">J</button>
-                            <button type="button" onclick="selectLetterIndex(4)" id="pill-4" class="letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-cream text-charcoal border border-cardBorder hover:border-roseGold">A</button>
+                    <!-- Full Phrase Word & Letter Strip: H-A-P-P-Y   B-I-R-T-H-D-A-Y   P-O-O-J-A -->
+                    <div class="bg-cream/90 rounded-2xl border border-cardBorder/80 p-4 sm:p-5 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-charcoal">
+                                Full Phrase Strip: HAPPY BIRTHDAY POOJA 🎂😊
+                            </span>
+                            <span class="text-[11px] text-mutedText">Tap any letter to inspect its sign 👆✨</span>
                         </div>
-                        <span class="text-[11px] text-mutedText">Tap any letter above to pause and view its sign 👆✨</span>
+
+                        <div id="phrase-letter-strip" class="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-3" role="group" aria-label="Full phrase sign language letters for Happy Birthday Pooja">
+                            <!-- Dynamically rendered into word groups: HAPPY, BIRTHDAY, POOJA -->
+                        </div>
                     </div>
                 </div>
 
-                <!-- 3. Three Whole-Word Birthday Sign Cards (3-col on laptop, stacked on phone) -->
+                <!-- 3. Three Whole-Word Birthday Sign Cards (Strictly NO "I love you") -->
                 <div class="space-y-4">
                     <div class="text-center">
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Three Special Birthday Signs 💐</h2>
-                        <p class="text-xs sm:text-sm text-mutedText mt-1">Heartfelt gestures made just for you, Pooja 😊</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Three Special Birthday Signs 💐😊</h2>
+                        <p class="text-xs sm:text-sm text-mutedText mt-1">Celebrating our wonderful sister Pooja today! 🌟🎉</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Card 1: Sister -->
+                        <!-- Card 1: Happy Birthday -->
                         <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
                             <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                👯‍♀️
+                                🎂😊
                             </div>
                             <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Sister</h3>
+                                <h3 class="font-serif text-xl font-bold text-charcoal">Happy Birthday 🎂😊</h3>
                                 <p class="text-xs text-mutedText leading-relaxed">
-                                    Two L-hands meeting smoothly from chin down — <span class="font-medium text-charcoal">Best friend for life! 🤗🌸</span>
+                                    Open hand brushing forward with a big cheerful smile — <span class="font-medium text-charcoal">Happy Birthday Pooja! 🎉🥳</span>
                                 </p>
                             </div>
                         </article>
 
-                        <!-- Card 2: Happy Birthday -->
+                        <!-- Card 2: Sister -->
                         <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
                             <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                🎂
+                                👯‍♀️✨
                             </div>
                             <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Happy Birthday</h3>
+                                <h3 class="font-serif text-xl font-bold text-charcoal">Sister 👯‍♀️✨</h3>
                                 <p class="text-xs text-mutedText leading-relaxed">
-                                    Open hand brushing chin & heart warmly — <span class="font-medium text-charcoal">May all your dreams come true! 🎉✨</span>
+                                    Two L-hands meeting smoothly from chin down — <span class="font-medium text-charcoal">Best sister & smile maker! 😊🌸</span>
                                 </p>
                             </div>
                         </article>
@@ -322,26 +378,26 @@
                         <!-- Card 3: Best Wishes -->
                         <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
                             <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                🌟
+                                🌟🎉
                             </div>
                             <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Best Wishes</h3>
+                                <h3 class="font-serif text-xl font-bold text-charcoal">Best Wishes 🌟🎉</h3>
                                 <p class="text-xs text-mutedText leading-relaxed">
-                                    Flat palm moving gently forward with a bright smile — <span class="font-medium text-charcoal">Sending you endless joy today! 😊💐</span>
+                                    Flat palm moving gently forward with joy — <span class="font-medium text-charcoal">Wishing you endless smiles & success! 😊✨</span>
                                 </p>
                             </div>
                         </article>
                     </div>
                 </div>
 
-                <!-- 4. Birthday Wish Note Box with Emoji Presets -->
+                <!-- 4. Cheerful Smiley-Filled Birthday Note Box for Pooja -->
                 <div class="bg-blushBg/80 rounded-3xl border border-cardBorder p-5 sm:p-7 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Your Birthday Note for Pooja 💌</h3>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Smiley Birthday Note for Pooja 😊💌</h3>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="setWishPreset('sweet')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">😊 Sweet</button>
-                            <button type="button" onclick="setWishPreset('birthday')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">🎂 Birthday</button>
-                            <button type="button" onclick="setWishPreset('emotional')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">💖 Emotional</button>
+                            <button type="button" onclick="setWishPreset('cheerful')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">😊 Cheerful</button>
+                            <button type="button" onclick="setWishPreset('birthday')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">🎂 Birthday Fun</button>
+                            <button type="button" onclick="setWishPreset('wishes')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">🌟 Best Wishes</button>
                         </div>
                     </div>
 
@@ -349,17 +405,26 @@
                         id="wish-note-textarea" 
                         rows="3" 
                         class="w-full rounded-2xl bg-cream border border-cardBorder p-4 text-sm sm:text-base text-charcoal leading-relaxed focus:outline-none focus:ring-2 focus:ring-roseGold/50 resize-none"
-                    >Happy Birthday, dearest Pooja! 🎂🥳 May your special day sparkle with endless smiles 😊, sweet surprises 🎁, and all the happiness in the world! 💖🌸✨</textarea>
+                    >Happy Birthday Pooja! 🎂🥳😊 May your day shine with big smiles 😊, joyful moments 🎉, and bright dreams ✨👯‍♀️🌟</textarea>
 
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                         <span id="page1-copy-feedback" class="text-xs font-semibold text-roseDeep min-h-[1rem]"></span>
-                        <button 
-                            type="button" 
-                            onclick="copyPage1Wish()" 
-                            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold shadow-2xs transition active:scale-95"
-                        >
-                            Copy Wish 📋
-                        </button>
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                            <button 
+                                type="button" 
+                                onclick="openPresentCardModal()" 
+                                class="px-5 py-2.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 border border-goldFoil/30 text-charcoal text-xs sm:text-sm font-semibold transition active:scale-95"
+                            >
+                                Present Card 🎁😊
+                            </button>
+                            <button 
+                                type="button" 
+                                onclick="copyPage1Wish()" 
+                                class="px-5 py-2.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold shadow-2xs transition active:scale-95"
+                            >
+                                Copy Wish 📋
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -370,7 +435,7 @@
                         onclick="switchPage(2)" 
                         class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-roseGold via-roseDeep to-roseGold text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
                     >
-                        <span>Open Page 2: Your Birthday Gift ⌚🎁</span>
+                        <span>Open Page 2: Birthday Watch Gift ⌚🎁😊</span>
                         <span class="text-lg">→</span>
                     </button>
                 </div>
@@ -390,10 +455,10 @@
                 <!-- Page 2 Header -->
                 <div class="text-center space-y-2 max-w-xl mx-auto">
                     <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldSoft border border-goldFoil/30 text-xs font-semibold tracking-wider uppercase text-charcoal">
-                        🎁 Special Birthday Surprise ✨
+                        🎁 Birthday Gift Surprise ⌚😊
                     </span>
                     <h2 style="font-size: clamp(1.85rem, 4.2vw, 2.85rem);" class="font-serif font-bold text-charcoal leading-tight">
-                        A Gift For You, <span class="italic text-roseDeep">Pooja</span> 💖
+                        Happy Birthday Gift for <span class="italic text-roseDeep">Pooja</span> 🎂✨
                     </h2>
                 </div>
 
@@ -403,12 +468,11 @@
                         onclick="unwrapGift()" 
                         role="button" 
                         tabindex="0" 
-                        aria-label="Tap to Unwrap Pooja's Birthday Gift"
+                        aria-label="For Pooja 😊🎁 — Tap to Unwrap ✨"
                         class="cursor-pointer group inline-flex flex-col items-center space-y-5 focus:outline-none"
                     >
                         <!-- 3D-Style Gift Box Illustration -->
                         <div class="relative w-36 h-36 sm:w-44 sm:h-44 animate-gift-wiggle">
-                            <!-- Soft Glow Behind Box -->
                             <div class="absolute inset-2 rounded-full bg-roseGold/20 blur-xl group-hover:bg-goldFoil/30 transition"></div>
                             
                             <svg viewBox="0 0 200 200" class="w-full h-full relative z-10 drop-shadow-lg">
@@ -419,7 +483,7 @@
                                 <rect x="88" y="82" width="24" height="96" fill="#F3D98B"/>
                                 <rect x="93" y="82" width="14" height="96" fill="#D4AF37"/>
                                 
-                                <!-- Box Lid (Slightly Lifted Look) -->
+                                <!-- Box Lid -->
                                 <rect x="26" y="58" width="148" height="28" rx="10" fill="#A94F61"/>
                                 <!-- Horizontal Gold Ribbon on Lid -->
                                 <rect x="88" y="58" width="24" height="28" fill="#D4AF37"/>
@@ -432,7 +496,7 @@
                                 <!-- Gift Tag -->
                                 <g transform="rotate(10 145 96)">
                                     <rect x="130" y="92" width="54" height="26" rx="6" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
-                                    <text x="157" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#2B2124">Pooja 💖</text>
+                                    <text x="157" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#2B2124">Pooja 😊🎁</text>
                                 </g>
                             </svg>
                         </div>
@@ -440,9 +504,9 @@
                         <!-- Gift Tag Pill -->
                         <div class="space-y-2">
                             <span class="inline-block px-5 py-2.5 rounded-full bg-charcoal group-hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold shadow-md transition">
-                                For Pooja 💖 — Tap to Unwrap ✨
+                                For Pooja 😊🎁 — Tap to Unwrap ✨
                             </span>
-                            <p class="text-xs text-mutedText">Click the gift box to reveal what’s inside! 😊🎉</p>
+                            <p class="text-xs text-mutedText">Tap the gift box to reveal your birthday wrist watch! ⌚🎉😊</p>
                         </div>
                     </div>
                 </div>
@@ -463,19 +527,16 @@
                                     <div class="watch-face-front rounded-[2rem] bg-cream border border-cardBorder shadow-inner p-3">
                                         <svg viewBox="0 0 260 360" class="w-full h-full animate-float-slow drop-shadow-md">
                                             <defs>
-                                                <!-- Metallic Bezel & Lugs Gradient -->
                                                 <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                                     <stop offset="0%" stop-color="#F5CFC7"/>
                                                     <stop offset="50%" stop-color="#C86D7E"/>
                                                     <stop offset="100%" stop-color="#8F4352"/>
                                                 </linearGradient>
-                                                <!-- Stitched Strap Gradient -->
                                                 <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
                                                     <stop offset="0%" stop-color="#DF9EA9"/>
                                                     <stop offset="50%" stop-color="#F2C2CB"/>
                                                     <stop offset="100%" stop-color="#D18B97"/>
                                                 </linearGradient>
-                                                <!-- Sunburst Dial Gradient -->
                                                 <radialGradient id="dialSunburst" cx="45%" cy="38%" r="62%">
                                                     <stop offset="0%" stop-color="#FFFFFF"/>
                                                     <stop offset="70%" stop-color="#FFF6F8"/>
@@ -490,14 +551,12 @@
                                             <path d="M97 22 C97 14, 163 14, 163 22 L159 112 L101 112 Z" fill="url(#strapGrad)" stroke="#5E3A41" stroke-width="1.6"/>
                                             <line x1="105" y1="24" x2="108" y2="106" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
                                             <line x1="155" y1="24" x2="152" y2="106" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <!-- Buckle -->
                                             <rect x="114" y="10" width="32" height="12" rx="4" fill="none" stroke="url(#bezelGrad)" stroke-width="3.8"/>
 
                                             <!-- Bottom Stitched Leather Strap -->
                                             <path d="M101 248 L159 248 L155 336 C154 346, 106 346, 105 336 Z" fill="url(#strapGrad)" stroke="#5E3A41" stroke-width="1.6"/>
                                             <line x1="108" y1="254" x2="111" y2="332" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
                                             <line x1="152" y1="254" x2="149" y2="332" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <!-- Strap Holes & Keeper -->
                                             <circle cx="130" cy="286" r="2" fill="#5E3A41" opacity="0.6"/>
                                             <circle cx="130" cy="301" r="2" fill="#5E3A41" opacity="0.6"/>
                                             <circle cx="130" cy="316" r="2" fill="#5E3A41" opacity="0.6"/>
@@ -515,22 +574,17 @@
                                             <line x1="209" y1="180" x2="214" y2="180" stroke="#5E3A41" stroke-width="1.1"/>
                                             <line x1="209" y1="185" x2="214" y2="185" stroke="#5E3A41" stroke-width="1.1"/>
 
-                                            <!-- Polished Outer Bezel -->
+                                            <!-- Polished Outer Bezel & Dial -->
                                             <circle cx="130" cy="180" r="78" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.8"/>
-                                            <!-- Inner Chapter Ring -->
                                             <circle cx="130" cy="180" r="68" fill="#FFFDF9" stroke="#5E3A41" stroke-width="1"/>
-                                            <!-- Sunburst Dial -->
                                             <circle cx="130" cy="180" r="65" fill="url(#dialSunburst)"/>
-
-                                            <!-- Subtle Minute Track -->
                                             <circle cx="130" cy="180" r="59" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="1.5 3.2" opacity="0.75"/>
 
-                                            <!-- Roman Numerals (XII, IX, VI) + Date Window at 3 o'clock -->
+                                            <!-- Roman Numerals & Date Window -->
                                             <text id="dial-num-12" x="130" y="132" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#2B2124">XII</text>
                                             <text id="dial-num-6" x="130" y="237" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#2B2124">VI</text>
                                             <text id="dial-num-9" x="79" y="184" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#2B2124">IX</text>
 
-                                            <!-- Date Window (6 DEC) at 3 o'clock -->
                                             <rect x="163" y="173" width="24" height="14" rx="2.5" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1"/>
                                             <text id="watch-date-text" x="175" y="182.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2B2124">6 DEC</text>
 
@@ -546,27 +600,21 @@
                                                 <line x1="102" y1="132" x2="106" y2="139"/>
                                             </g>
 
-                                            <!-- Brand Emblem: POOJA • EDITION -->
                                             <text id="dial-brand-text" x="130" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4" fill="#A94F61">POOJA • EDITION</text>
 
-                                            <!-- Delicate Decorative Sub-Dial at 6 o'clock -->
                                             <circle cx="130" cy="206" r="13" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.8"/>
-                                            <text x="130" y="209" text-anchor="middle" font-size="9">💖</text>
+                                            <text x="130" y="209" text-anchor="middle" font-size="9">😊</text>
 
                                             <!-- LIVE SYNCHRONIZED CLOCK HANDS -->
-                                            <!-- Hour Hand -->
                                             <g id="analog-hour" transform="rotate(300 130 180)">
                                                 <polygon points="130,141 133,182 127,182" fill="#2B2124"/>
                                             </g>
-                                            <!-- Minute Hand -->
                                             <g id="analog-minute" transform="rotate(60 130 180)">
                                                 <polygon points="130,124 132.2,183 127.8,183" fill="#2B2124"/>
                                             </g>
-                                            <!-- Sweeping Crimson/Gold Second Hand -->
                                             <g id="analog-second" transform="rotate(180 130 180)">
                                                 <line x1="130" y1="194" x2="130" y2="120" stroke="#C86D7E" stroke-width="1.5" stroke-linecap="round"/>
                                             </g>
-                                            <!-- Center Pin -->
                                             <circle cx="130" cy="180" r="4" fill="url(#bezelGrad)" stroke="#2B2124" stroke-width="1"/>
 
                                             <!-- Sapphire Crystal Glint -->
@@ -580,9 +628,9 @@
                                     <div class="watch-face-back rounded-[2rem] bg-gradient-to-br from-stone-100 via-zinc-200 to-stone-300 border border-stone-300 shadow-inner p-5 text-center">
                                         <div class="w-52 h-52 rounded-full bg-gradient-to-tr from-zinc-300 via-white to-zinc-200 border-4 border-zinc-400/70 shadow-md flex flex-col items-center justify-center p-5 space-y-2 relative">
                                             <div class="absolute inset-2 rounded-full border border-dashed border-zinc-500/40 pointer-events-none"></div>
-                                            <span class="text-[9px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Stainless Steel • Water Resistant</span>
+                                            <span class="text-[9px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Stainless Steel • Birthday Edition</span>
                                             <p class="font-serif italic font-bold text-base text-zinc-800 leading-snug">
-                                                “Happy Birthday Pooja 🎂<br>Always Time For You<br>Best Wishes Always 🌟”
+                                                “Happy Birthday Pooja 🎂😊<br>Every Moment Shines ✨<br>Best Wishes Always 🌟🎉”
                                             </p>
                                             <span class="text-[10px] font-semibold text-roseDeep tracking-wider">SISTER EDITION • 2026</span>
                                         </div>
@@ -601,7 +649,7 @@
                                     onclick="toggleWatchFlip()" 
                                     class="px-3.5 py-1.5 rounded-full bg-charcoal hover:bg-roseDeep text-white text-xs font-semibold shadow-2xs transition active:scale-95"
                                 >
-                                    🔄 View Back Engraving
+                                    🔄 Flip to Back Engraving
                                 </button>
                             </div>
                         </div>
@@ -610,17 +658,17 @@
                         <div class="lg:col-span-7 space-y-5">
                             <div class="space-y-2">
                                 <span class="inline-block px-3 py-1 rounded-full bg-goldSoft text-charcoal text-[11px] font-bold uppercase tracking-wider">
-                                    ✨ Limited Sister Edition • 6 Dec 2026
+                                    ✨ Special Birthday Gift • 6 Dec 2026
                                 </span>
                                 <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
-                                    A Timeless Gift For My Favourite Sister ⌚💖
+                                    A Sparkling Wrist Watch For Pooja ⌚😊🎉
                                 </h3>
                                 <p class="text-sm sm:text-base text-mutedText leading-relaxed">
-                                    “Every second with you is precious 😊 May every hour of your new year bring joy, success, and endless smiles! 🎂✨”
+                                    “Happy Birthday Pooja! 🎂😊 May every tick of this watch remind you of big smiles 😊, joyful adventures 🎉, and bright days ahead! ✨🌟”
                                 </p>
                             </div>
 
-                            <!-- 3 Luxury Finish Pills -->
+                            <!-- 3 Watch Color Finishes -->
                             <div class="space-y-2.5">
                                 <p class="text-xs font-bold uppercase tracking-wider text-mutedText">Select Watch Finish 🎨:</p>
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -631,7 +679,7 @@
                                         class="finish-pill px-3 py-2.5 rounded-2xl border-2 border-roseGold bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left shadow-2xs"
                                     >
                                         <span class="w-4 h-4 rounded-full bg-[#C86D7E] shrink-0 border border-white"></span>
-                                        <span>🌸 Rose Gold & Blush Leather</span>
+                                        <span>🌸 Rose Gold</span>
                                     </button>
                                     <button 
                                         type="button" 
@@ -640,7 +688,7 @@
                                         class="finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left"
                                     >
                                         <span class="w-4 h-4 rounded-full bg-[#D4AF37] shrink-0 border border-white"></span>
-                                        <span>✨ Classic Gold & Ivory</span>
+                                        <span>✨ Classic Gold</span>
                                     </button>
                                     <button 
                                         type="button" 
@@ -648,8 +696,8 @@
                                         onclick="setWatchFinish('silver')" 
                                         class="finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left"
                                     >
-                                        <span class="w-4 h-4 rounded-full bg-[#8B85A6] shrink-0 border border-white"></span>
-                                        <span>💜 Midnight Silver & Lavender</span>
+                                        <span class="w-4 h-4 rounded-full bg-[#4B5563] shrink-0 border border-white"></span>
+                                        <span>🌙 Midnight Silver</span>
                                     </button>
                                 </div>
                             </div>
@@ -661,7 +709,7 @@
                                     onclick="copyGiftCardNote()" 
                                     class="w-full sm:flex-1 py-3 px-5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95"
                                 >
-                                    Copy Gift Card Note 💌
+                                    Copy Gift Card Note 💌😊
                                 </button>
                                 <button 
                                     type="button" 
@@ -683,14 +731,14 @@
                             onclick="switchPage(1)" 
                             class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-cream hover:bg-blushBg border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold transition"
                         >
-                            ← Back to Sign Wish 🤟
+                            ← Back to Sign Wish 🤟😊
                         </button>
                         <button 
                             type="button" 
                             onclick="launchConfetti()" 
                             class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 text-charcoal text-xs sm:text-sm font-semibold transition"
                         >
-                            Celebrate Pooja’s Birthday 🎉🎂
+                            Celebrate Pooja’s Birthday 🎉🎂😊
                         </button>
                     </div>
                 </div>
@@ -700,42 +748,96 @@
 
     </main>
 
+    <!-- PRESENT BIRTHDAY CARD MODAL -->
+    <div id="present-card-modal" class="fixed inset-0 z-50 hidden bg-charcoal/45 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="present-modal-title">
+        <div class="glass-card max-w-lg w-full rounded-[2rem] border border-cardBorder p-6 sm:p-8 space-y-5 text-center page-transition shadow-2xl">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-goldSoft text-charcoal text-xs font-bold uppercase tracking-wider">
+                🎂 Sign Language Birthday Card 😊✨
+            </span>
+            <h3 id="present-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+                Happy Birthday Pooja! 🎉👯‍♀️
+            </h3>
+            <p class="text-xs font-bold uppercase tracking-wider text-roseDeep">
+                🤟 H-A-P-P-Y • B-I-R-T-H-D-A-Y • P-O-O-J-A 😊
+            </p>
+            <p id="present-modal-message" class="text-sm sm:text-base text-charcoal bg-blushBg/80 rounded-2xl border border-cardBorder p-4 leading-relaxed"></p>
+            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button type="button" onclick="switchPage(2); closePresentCardModal();" class="px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold transition">
+                    Open Watch Gift ⌚🎁
+                </button>
+                <button type="button" onclick="closePresentCardModal()" class="px-5 py-2.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold transition">
+                    Close 😊
+                </button>
+            </div>
+        </div>
+    </div>
+
     <script>
         // =========================================================================
-        // 1. STATE & DATA CONFIGURATION
+        // 1. STATE & FULL PHRASE DATA CONFIGURATION ("HAPPY BIRTHDAY POOJA")
         // =========================================================================
-        const NAME_LETTERS = ['P', 'O', 'O', 'J', 'A'];
+        const PHRASE_WORDS = ['HAPPY', 'BIRTHDAY', 'POOJA'];
+        // Build flat sequence of all 17 letters with word context
+        const PHRASE_STEPS = [];
+        PHRASE_WORDS.forEach((word) => {
+            word.split('').forEach((char) => {
+                PHRASE_STEPS.push({ letter: char, word });
+            });
+        });
+
         let signMode = 'ASL'; // 'ASL' or 'ISL'
         let letterIndex = 0;
         let isAutoPlaying = true;
         let autoSpellTimer = null;
         let isWatchFlipped = false;
 
-        // Clear, plain-English + emoji step instructions for both ASL & ISL
+        // Speed presets in milliseconds per letter
+        const SPEED_LEVELS = [
+            { label: '1.0x', ms: 1250 },
+            { label: '1.5x', ms: 850 },
+            { label: '0.7x', ms: 1850 }
+        ];
+        let speedIdx = 0;
+
+        // Clear, plain-English + emoji step instructions for every letter in HAPPY BIRTHDAY POOJA
         const SIGN_INSTRUCTIONS = {
             ASL: {
-                P: "P — Point index & middle fingers down with thumb between 😊",
-                O: "O — Curve all fingers smoothly to meet your thumb in an 'O' 🤗",
-                J: "J — Extend your pinky finger and trace a cheerful 'J' curve ✨",
-                A: "A — Rest your fingers gently closed with thumb upright beside 💖"
+                H: "H — Extend index & middle fingers together horizontally 😊",
+                A: "A — Rest fingers gently closed with thumb upright beside 😊",
+                P: "P — Point index & middle fingers down with thumb between 🎂😊",
+                Y: "Y — Extend thumb & pinky out in a cheerful 'Y' shape 🎉😊",
+                B: "B — Hold four fingers straight together with thumb across palm ✨😊",
+                I: "I — Raise pinky finger upright with other fingers folded 🌟😊",
+                R: "R — Cross middle finger gently over index finger 👯‍♀️😊",
+                T: "T — Tuck thumb between index and middle fingers 🎁😊",
+                D: "D — Touch thumb to middle/ring/pinky with index pointing up 🎂✨",
+                O: "O — Curve all fingers smoothly to meet your thumb in an 'O' 😊🌟",
+                J: "J — Extend pinky finger and trace a cheerful 'J' curve 🎉😊"
             },
             ISL: {
-                P: "P — Touch right thumb & index to left upright index tip 😊",
-                O: "O — Touch right index fingertip to left ring fingertip 🤗",
-                J: "J — Trace down left middle finger & curve toward thumb ✨",
-                A: "A — Touch right index fingertip to upright left thumb tip 💖"
+                H: "H — Hold left index & middle up; touch gently with right hand 😊",
+                A: "A — Touch right index fingertip to upright left thumb tip 😊",
+                P: "P — Touch right thumb & index to left upright index tip 🎂😊",
+                Y: "Y — Extend thumb & pinky cleanly in a happy 'Y' sign 🎉😊",
+                B: "B — Keep flat fingers together with thumb tucked neatly ✨😊",
+                I: "I — Raise pinky finger upright with fingers folded 🌟😊",
+                R: "R — Cross middle finger over index finger clearly 👯‍♀️😊",
+                T: "T — Tuck thumb between index and middle fingers 🎁😊",
+                D: "D — Bring thumb to curved fingers with index upright 🎂✨",
+                O: "O — Touch right index fingertip to left ring fingertip 😊🌟",
+                J: "J — Trace down left middle finger & curve toward thumb 🎉😊"
             }
         };
 
-        // Emoji Wish Presets
+        // Cheerful Smiley Wish Presets (Strictly no "I love you")
         const WISH_PRESETS = {
-            sweet: "Happy Birthday, dearest Pooja! 🎂🥳 May your special day sparkle with endless smiles 😊, sweet surprises 🎁, and all the happiness in the world! 💖🌸✨",
-            birthday: "Wishing the happiest birthday to my wonderful sister Pooja! 🎂🎉 May every wish you make today come true and fill your year with laughter! 😊💐🥳",
-            emotional: "Dear Pooja 💖, having a sister like you is life’s greatest blessing 🤗🌸. Thank you for always being my strength and smile—Happy Birthday! 🎂🥰✨"
+            cheerful: "Happy Birthday Pooja! 🎂🥳😊 May your day shine with big smiles 😊, joyful moments 🎉, and bright dreams ✨👯‍♀️🌟",
+            birthday: "Wishing the happiest birthday to our amazing sister Pooja! 🎂🎉😊 Have the best celebration filled with laughter, cake, and smiles! 🥳🎁✨",
+            wishes: "Best birthday wishes to Pooja! 🌟🎉😊 May every day ahead bring fresh happiness, great health, and endless smiles! 👯‍♀️🎂✨"
         };
 
         // =========================================================================
-        // 2. CLEAN, ANATOMICALLY CLEAR VECTOR HAND ILLUSTRATIONS (P, O, J, A)
+        // 2. CLEAN, ANATOMICALLY CLEAR VECTOR HAND ILLUSTRATIONS (H-Y, B-D, P-J)
         // =========================================================================
         function getCleanHandSVG(letter, mode) {
             const skinFill = "#F7CBB4";
@@ -745,97 +847,218 @@
 
             if (mode === 'ASL') {
                 switch (letter) {
+                    case 'H':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="34" y="82" width="44" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="72" y="76" width="54" height="54" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="118" y="81" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="118" y="99" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="82" y="114" width="34" height="16" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                        </svg>`;
+                    case 'A':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="80" width="66" height="60" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="70" y="72" width="15" height="34" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="86" y="70" width="15" height="36" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="102" y="71" width="15" height="35" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="118" y="74" width="14" height="32" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="52" y="64" width="16" height="52" rx="8" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                        </svg>`;
                     case 'P':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Wrist & Forearm -->
                             <path d="M52 38 L92 38 L98 76 L48 76 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2" stroke-linejoin="round"/>
-                            <!-- Palm Facing Downward -->
                             <rect x="44" y="70" width="66" height="44" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Index Finger Pointing Forward/Down -->
                             <rect x="96" y="76" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Middle Finger Pointing Straight Down -->
                             <rect x="86" y="102" width="14" height="54" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Thumb Resting Between Index & Middle -->
                             <path d="M76 92 L106 105 C111 107, 108 115, 102 114 L72 103 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Curled Ring & Pinky -->
                             <rect x="50" y="100" width="15" height="22" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="66" y="102" width="15" height="22" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                        </svg>`;
+                    case 'Y':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="84" width="64" height="56" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M72 96 L40 62 C36 58, 43 51, 48 56 L82 88 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="120" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="74" y="78" width="14" height="26" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="89" y="76" width="14" height="28" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="104" y="78" width="14" height="26" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                        </svg>`;
+                    case 'B':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="138" width="48" height="42" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="96" width="64" height="46" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="70" y="34" width="13" height="66" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="85" y="30" width="13" height="70" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="100" y="32" width="13" height="68" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="115" y="38" width="13" height="62" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="74" y="104" width="38" height="13" rx="6.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                        </svg>`;
+                    case 'I':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="66" y="84" width="68" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="118" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="85" y="74" width="16" height="30" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="102" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="62" y="98" width="42" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                        </svg>`;
+                    case 'R':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="92" width="64" height="48" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="84" y="36" width="13" height="62" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M97 38 L108 66 L96 70 L86 42 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="70" y="84" width="15" height="24" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="106" y="84" width="15" height="24" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                        </svg>`;
+                    case 'T':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="82" width="66" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="70" y="74" width="15" height="32" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="86" y="72" width="15" height="34" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="102" y="74" width="15" height="32" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="118" y="76" width="14" height="30" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
+                            <path d="M84 94 L94 74 C96 70, 102 73, 100 78 L92 98 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                        </svg>`;
+                    case 'D':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="90" width="64" height="50" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="74" y="34" width="14" height="62" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M90 88 C98 76, 118 76, 122 90 C125 100, 106 106, 92 100" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
                         </svg>`;
                     case 'O':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Wrist -->
                             <rect x="74" y="138" width="46" height="42" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Back Hand Curve -->
                             <path d="M68 142 C56 112, 64 58, 102 54 C132 52, 144 74, 136 92 C128 106, 106 100, 102 88" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
-                            <!-- Curved Thumb Forming Clear 'O' -->
                             <path d="M74 136 C94 138, 130 128, 135 104 C137 94, 126 90, 120 98 C114 108, 96 112, 84 110" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
-                            <!-- Highlighted 'O' Opening -->
                             <ellipse cx="113" cy="94" rx="11" ry="14" fill="#FFFDF9" stroke="${accentCol}" stroke-width="2.2" stroke-dasharray="3 2"/>
                         </svg>`;
                     case 'J':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Wrist -->
                             <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Closed Palm -->
                             <rect x="66" y="84" width="68" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Extended Pinky Finger on Right -->
                             <rect x="118" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Folded Index, Middle, Ring Fingers -->
                             <rect x="68" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="85" y="74" width="16" height="30" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="102" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <!-- Thumb Across Front -->
                             <rect x="62" y="98" width="42" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Clear Visual Motion Arrow for 'J' Scoop -->
                             <path d="M144 48 C154 78, 146 114, 114 116" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round"/>
                             <path d="M121 109 L112 116 L121 123" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>`;
+                }
+            } else {
+                // ISL (Two-Handed Indian Sign Language) Diagrams
+                switch (letter) {
+                    case 'H':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="112" y1="84" x2="78" y2="62" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
+                            <line x1="112" y1="84" x2="78" y2="62" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
+                            <circle cx="77" cy="61" r="7" fill="${accentCol}" opacity="0.85"/>
                         </svg>`;
                     case 'A':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Wrist -->
-                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Closed Fist Palm -->
-                            <rect x="68" y="80" width="66" height="60" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- 4 Neatly Folded Fingers -->
-                            <rect x="70" y="72" width="15" height="34" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="86" y="70" width="15" height="36" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="102" y="71" width="15" height="35" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="118" y="74" width="14" height="32" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <!-- Upright Thumb Resting Along Left Side -->
-                            <rect x="52" y="64" width="16" height="52" rx="8" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M86 106 L104 74 C107 69, 114 73, 111 79 L92 118" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="120" y="84" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M122 90 L108 75" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
+                            <path d="M122 90 L108 75" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
+                            <circle cx="107" cy="74" r="7.5" fill="${accentCol}" opacity="0.85"/>
                         </svg>`;
-                }
-            } else {
-                // ISL (Two-Handed Indian Sign Language) Clean Diagrams
-                switch (letter) {
                     case 'P':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Left Upright Index Hand -->
                             <rect x="56" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <rect x="68" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Right Hand Forming 'P' Loop on Index Tip -->
                             <rect x="112" y="72" width="46" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <path d="M116 78 C98 62, 82 54, 82 48" fill="none" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
                             <path d="M116 78 C98 62, 82 54, 82 48" fill="none" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <path d="M114 96 C96 86, 84 74, 82 64" fill="none" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <path d="M114 96 C96 86, 84 74, 82 64" fill="none" stroke="${skinShade}" stroke-width="6" stroke-linecap="round"/>
                             <circle cx="82" cy="54" r="7" fill="${accentCol}" opacity="0.8"/>
+                        </svg>`;
+                    case 'Y':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="68" y="84" width="64" height="56" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M72 96 L40 62 C36 58, 43 51, 48 56 L82 88 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="120" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                        </svg>`;
+                    case 'B':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="48" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="61" y="46" width="11" height="54" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="74" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
+                            <rect x="116" y="78" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="118" y1="86" x2="72" y2="68" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="118" y1="86" x2="72" y2="68" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
+                        </svg>`;
+                    case 'I':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="76" y="50" width="11" height="52" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="116" y="78" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="118" y1="86" x2="84" y2="64" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="118" y1="86" x2="84" y2="64" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
+                            <circle cx="82" cy="63" r="7" fill="${accentCol}" opacity="0.85"/>
+                        </svg>`;
+                    case 'R':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="112" y1="84" x2="78" y2="68" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="112" y1="84" x2="78" y2="68" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
+                        </svg>`;
+                    case 'T':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <path d="M84 106 L102 74 C105 69, 112 73, 109 79 L90 118" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="118" y="80" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="120" y1="88" x2="104" y2="82" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="120" y1="88" x2="104" y2="82" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
+                        </svg>`;
+                    case 'D':
+                        return `
+                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
+                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
+                            <line x1="112" y1="84" x2="78" y2="54" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
+                            <line x1="112" y1="84" x2="78" y2="54" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
                         </svg>`;
                     case 'O':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Left Open Hand -->
                             <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <rect x="46" y="54" width="10" height="46" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="57" y="48" width="10" height="52" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="68" y="50" width="10" height="50" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="79" y="58" width="10" height="42" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <!-- Right Hand Pointing to Ring Fingertip -->
                             <rect x="116" y="76" width="44" height="54" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <path d="M120 82 L86 58" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
                             <path d="M120 82 L86 58" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
@@ -844,122 +1067,177 @@
                     case 'J':
                         return `
                         <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Left Open Palm -->
                             <rect x="48" y="96" width="48" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <rect x="50" y="52" width="11" height="48" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="62" y="46" width="11" height="54" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <rect x="74" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
                             <path d="M96 112 L114 94 C118 90, 123 95, 119 100 L98 122" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Right Hand Tracing 'J' Curve -->
                             <rect x="122" y="64" width="40" height="48" rx="15" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
                             <path d="M124 72 L74 62" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
                             <path d="M124 72 L74 62" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
                             <path d="M68 62 L68 106 Q 68 124 98 110" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round"/>
                             <path d="M92 106 L100 109 L95 116" fill="none" stroke="${accentCol}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>`;
-                    case 'A':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <!-- Left Hand with Upright Thumb -->
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M86 106 L104 74 C107 69, 114 73, 111 79 L92 118" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <!-- Right Index Touching Left Thumb Tip -->
-                            <rect x="120" y="84" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M122 90 L108 75" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M122 90 L108 75" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <circle cx="107" cy="74" r="7.5" fill="${accentCol}" opacity="0.85"/>
-                        </svg>`;
                 }
             }
         }
 
         // =========================================================================
-        // 3. SIGN LANGUAGE INTERACTION LOGIC (PAGE 1)
+        // 3. SIGN LANGUAGE INTERACTION LOGIC FOR "HAPPY BIRTHDAY POOJA" (PAGE 1)
         // =========================================================================
+        function buildPhraseStrip() {
+            const stripEl = document.getElementById('phrase-letter-strip');
+            stripEl.innerHTML = '';
+
+            let globalIdx = 0;
+            PHRASE_WORDS.forEach((word) => {
+                const wordGroup = document.createElement('div');
+                wordGroup.className = 'flex flex-col items-center gap-1.5';
+
+                const tilesRow = document.createElement('div');
+                tilesRow.className = 'flex items-center gap-1 sm:gap-1.5';
+
+                word.split('').forEach((char) => {
+                    const idx = globalIdx++;
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.id = `phrase-pill-${idx}`;
+                    btn.textContent = char;
+                    btn.onclick = () => selectLetterIndex(idx);
+                    btn.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-blushBg text-charcoal border border-cardBorder hover:border-roseGold';
+                    tilesRow.appendChild(btn);
+                });
+
+                const label = document.createElement('span');
+                label.className = 'text-[10px] font-bold tracking-widest uppercase text-mutedText';
+                label.textContent = word;
+
+                wordGroup.appendChild(tilesRow);
+                wordGroup.appendChild(label);
+                stripEl.appendChild(wordGroup);
+            });
+        }
+
         function renderSignLetter(idx) {
             letterIndex = idx;
-            const currentLetter = NAME_LETTERS[idx];
+            const step = PHRASE_STEPS[idx];
+            const currentLetter = step.letter;
 
-            // Update SVG Hand Illustration
             document.getElementById('sign-svg-container').innerHTML = getCleanHandSVG(currentLetter, signMode);
-
-            // Update Big Letter Indicator & Instruction Text
             document.getElementById('active-letter-badge').textContent = currentLetter;
+            document.getElementById('active-word-label').textContent = step.word;
             document.getElementById('letter-step-num').textContent = idx + 1;
+            document.getElementById('letter-total-num').textContent = PHRASE_STEPS.length;
             document.getElementById('active-letter-word').textContent = currentLetter;
             document.getElementById('sign-step-instruction').textContent = SIGN_INSTRUCTIONS[signMode][currentLetter];
 
-            // Update Active Letter Pill Styling
-            document.querySelectorAll('.letter-pill').forEach((pill, i) => {
+            document.querySelectorAll('.phrase-letter-pill').forEach((pill, i) => {
                 if (i === idx) {
-                    pill.className = "letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-roseGold text-white scale-105 shadow-sm";
+                    pill.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-roseGold text-white scale-110 shadow-sm';
                 } else {
-                    pill.className = "letter-pill w-11 h-12 sm:w-14 sm:h-14 rounded-2xl font-serif text-xl sm:text-2xl font-bold transition-all duration-200 bg-cream text-charcoal border border-cardBorder hover:border-roseGold";
+                    pill.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-blushBg text-charcoal border border-cardBorder hover:border-roseGold';
                 }
             });
         }
 
         function setSignMode(mode) {
             signMode = mode;
-            const btnAsl = document.getElementById('mode-asl');
-            const btnIsl = document.getElementById('mode-isl');
+            const stageAsl = document.getElementById('mode-asl');
+            const stageIsl = document.getElementById('mode-isl');
+            const headAsl = document.getElementById('header-mode-asl');
+            const headIsl = document.getElementById('header-mode-isl');
 
             if (mode === 'ASL') {
-                btnAsl.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white";
-                btnIsl.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal";
+                stageAsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white';
+                stageIsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal';
+                headAsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white';
+                headIsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal';
             } else {
-                btnIsl.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white";
-                btnAsl.className = "px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal";
+                stageIsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white';
+                stageAsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal';
+                headIsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white';
+                headAsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal';
             }
             renderSignLetter(letterIndex);
         }
 
-        function startAutoSpell() {
-            stopAutoSpell();
+        function startPhraseLoop(startFromBeginning = false) {
+            stopPhraseLoop();
+            if (startFromBeginning) {
+                renderSignLetter(0);
+            }
             isAutoPlaying = true;
-            document.getElementById('autoplay-icon').textContent = '⏸️';
-            document.getElementById('autoplay-label').textContent = 'Auto-Playing';
+            document.getElementById('play-pause-icon').textContent = '⏸️';
+            document.getElementById('play-pause-label').textContent = 'Pause';
+
             autoSpellTimer = setInterval(() => {
-                const nextIdx = (letterIndex + 1) % NAME_LETTERS.length;
+                const nextIdx = (letterIndex + 1) % PHRASE_STEPS.length;
                 renderSignLetter(nextIdx);
-            }, 2200);
+            }, SPEED_LEVELS[speedIdx].ms);
         }
 
-        function stopAutoSpell() {
+        function stopPhraseLoop() {
             isAutoPlaying = false;
             if (autoSpellTimer) {
                 clearInterval(autoSpellTimer);
                 autoSpellTimer = null;
             }
-            document.getElementById('autoplay-icon').textContent = '▶️';
-            document.getElementById('autoplay-label').textContent = 'Replay';
+            document.getElementById('play-pause-icon').textContent = '▶️';
+            document.getElementById('play-pause-label').textContent = 'Play';
         }
 
-        function toggleAutoSpell() {
+        function togglePlayPause() {
             if (isAutoPlaying) {
-                stopAutoSpell();
+                stopPhraseLoop();
             } else {
-                renderSignLetter(0);
-                startAutoSpell();
+                startPhraseLoop(false);
+            }
+        }
+
+        function autoSpellFullPhrase() {
+            startPhraseLoop(true);
+            showTemporaryStatus('page1-copy-feedback', 'Auto-spelling “HAPPY BIRTHDAY POOJA” in Sign Language! 🤟😊🎉');
+        }
+
+        function replayPhrase() {
+            startPhraseLoop(true);
+        }
+
+        function cycleSignSpeed() {
+            speedIdx = (speedIdx + 1) % SPEED_LEVELS.length;
+            document.getElementById('speed-label').textContent = SPEED_LEVELS[speedIdx].label;
+            if (isAutoPlaying) {
+                startPhraseLoop(false);
             }
         }
 
         function selectLetterIndex(idx) {
-            stopAutoSpell();
+            stopPhraseLoop();
             renderSignLetter(idx);
         }
 
         function setWishPreset(key) {
             if (WISH_PRESETS[key]) {
                 document.getElementById('wish-note-textarea').value = WISH_PRESETS[key];
-                showTemporaryStatus('page1-copy-feedback', 'Birthday wish updated with smiles! 😊✨');
+                showTemporaryStatus('page1-copy-feedback', 'Smiley birthday note updated! 😊🎉✨');
             }
+        }
+
+        function openPresentCardModal() {
+            const note = document.getElementById('wish-note-textarea').value.trim();
+            document.getElementById('present-modal-message').textContent = note;
+            document.getElementById('present-card-modal').classList.remove('hidden');
+            launchConfetti();
+        }
+
+        function closePresentCardModal() {
+            document.getElementById('present-card-modal').classList.add('hidden');
         }
 
         function copyPage1Wish() {
             const note = document.getElementById('wish-note-textarea').value.trim();
-            const message = `🎂✨ Happy Birthday, Pooja! 🥳🌟\n\nSpelled in Sign Language: P - O - O - J - A 🤟😊\n\n"${note}"\n\nWarmest birthday wishes & smiles! 🌸🤗`;
-            copyTextFallback(message, 'page1-copy-feedback', 'Copied birthday wish! Ready to share with Pooja 😊🌟');
+            const message = `🎂🎉 Happy Birthday Pooja! 😊✨\n\nSign Language Phrase (${signMode}): HAPPY BIRTHDAY POOJA 🤟😊\n\n"${note}"\n\nBest wishes & big smiles! 🌟👯‍♀️`;
+            copyTextFallback(message, 'page1-copy-feedback', 'Copied birthday wish for Pooja! 😊🎉✨');
         }
 
         // =========================================================================
@@ -974,13 +1252,13 @@
             if (pageNum === 1) {
                 p1.classList.remove('hidden');
                 p2.classList.add('hidden');
-                tab1.className = "px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap";
-                tab2.className = "px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap";
+                tab1.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap';
+                tab2.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap';
             } else {
                 p1.classList.add('hidden');
                 p2.classList.remove('hidden');
-                tab2.className = "px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap";
-                tab1.className = "px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap";
+                tab2.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap';
+                tab1.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap';
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -1027,40 +1305,34 @@
                     brand: '#9A7D0A'
                 },
                 silver: {
-                    bezel: ['#E5E7EB', '#9CA3AF', '#4B5563'],
-                    strap: ['#B8B2D8', '#D8D3EE', '#958DC2'],
-                    dial: ['#FFFFFF', '#F7F6FC', '#E8E5F5'],
-                    brand: '#6D6596'
+                    bezel: ['#F3F4F6', '#9CA3AF', '#374151'],
+                    strap: ['#CBD5E1', '#E2E8F0', '#94A3B8'],
+                    dial: ['#FFFFFF', '#F8FAFC', '#E2E8F0'],
+                    brand: '#374151'
                 }
             };
 
             const selected = finishes[finishKey] || finishes.rose;
 
-            // Update Bezel Gradient
             const bezelStops = document.getElementById('bezelGrad').querySelectorAll('stop');
             selected.bezel.forEach((col, i) => bezelStops[i].setAttribute('stop-color', col));
 
-            // Update Strap Gradient
             const strapStops = document.getElementById('strapGrad').querySelectorAll('stop');
             selected.strap.forEach((col, i) => strapStops[i].setAttribute('stop-color', col));
 
-            // Update Dial Gradient
             const dialStops = document.getElementById('dialSunburst').querySelectorAll('stop');
             selected.dial.forEach((col, i) => dialStops[i].setAttribute('stop-color', col));
 
-            // Update Brand Text Color
             document.getElementById('dial-brand-text').setAttribute('fill', selected.brand);
 
-            // Highlight Selected Pill
             document.querySelectorAll('.finish-pill').forEach(pill => {
-                pill.className = "finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left";
+                pill.className = 'finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left';
             });
             const activePill = document.getElementById(`finish-${finishKey}`);
             if (activePill) {
-                activePill.className = "finish-pill px-3 py-2.5 rounded-2xl border-2 border-roseGold bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left shadow-2xs";
+                activePill.className = 'finish-pill px-3 py-2.5 rounded-2xl border-2 border-roseGold bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left shadow-2xs';
             }
 
-            // Ensure watch faces front so Pooja sees the new finish immediately
             if (isWatchFlipped) {
                 toggleWatchFlip();
             }
@@ -1068,8 +1340,8 @@
 
         function copyGiftCardNote() {
             const customWish = document.getElementById('wish-note-textarea').value.trim();
-            const fullCardText = `🎂🎁 Happy Birthday, Dearest Sister Pooja! 🌟✨\n\n🤟 Sign Language Wish: P - O - O - J - A 😊\n"${customWish}"\n\n⌚ Your Birthday Gift: POOJA • EDITION Luxury Wrist Watch\nCaseback Engraving: "Happy Birthday Pooja 🎂 • Always Time For You • Best Wishes Always 🌟"\n\nEvery second with you is precious! 😊🌸`;
-            copyTextFallback(fullCardText, 'page2-copy-feedback', 'Copied full Birthday Gift Card note! 😊🎁🌟');
+            const fullCardText = `🎂🎁 Happy Birthday Pooja! 😊🎉✨\n\n🤟 Sign Language (${signMode}): HAPPY BIRTHDAY POOJA 😊\n"${customWish}"\n\n⌚ Birthday Gift: POOJA • EDITION Wrist Watch\nBack Engraving: "Happy Birthday Pooja 🎂😊 • Every Moment Shines ✨ • Best Wishes Always 🌟🎉"`;
+            copyTextFallback(fullCardText, 'page2-copy-feedback', 'Copied gift card note for Pooja! ⌚🎁😊');
         }
 
         // =========================================================================
@@ -1112,7 +1384,7 @@
         // 6. CELEBRATION CONFETTI & CLIPBOARD UTILITIES
         // =========================================================================
         function launchConfetti() {
-            const symbols = ['🎂', '🌟', '✨', '🌸', '🥳', '😊', '🎁'];
+            const symbols = ['🎂', '🎉', '✨', '🌟', '😊', '👯‍♀️', '⌚', '🎁'];
             const count = 28;
 
             for (let i = 0; i < count; i++) {
@@ -1163,8 +1435,9 @@
         // 7. INITIALIZE ON LOAD
         // =========================================================================
         window.addEventListener('DOMContentLoaded', () => {
+            buildPhraseStrip();
             renderSignLetter(0);
-            startAutoSpell();
+            startPhraseLoop(false);
             syncRealTimeClock();
             setInterval(syncRealTimeClock, 1000);
             setTimeout(launchConfetti, 450);
