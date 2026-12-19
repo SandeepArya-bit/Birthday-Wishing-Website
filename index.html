@@ -2,1446 +2,1964 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Happy Birthday Pooja 🎂😊 — Sign Language & Watch Gift Card</title>
-    
-    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: '#FFFDF9',
-                        blushBg: '#FFF5F7',
-                        roseGold: '#C86D7E',
-                        roseDeep: '#A94F61',
-                        goldFoil: '#D4AF37',
-                        goldSoft: '#F6EED9',
-                        charcoal: '#2B2124',
-                        mutedText: '#6B5A5E',
-                        cardBorder: '#F0DCE0',
-                    }
-                }
-            }
-        }
-    </script>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, Developer! - Celebration Hub</title>
     <style>
+        /* =========================================================
+           BASE & ZERO-SCROLL VIEWPORT LAYOUT (ZERO DEPENDENCIES)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         :root {
-            --bg-gradient: radial-gradient(circle at top left, #FFF5F7 0%, #FFFDF9 55%, #FDF3EE 100%);
+            --cream-50: #FFFDF8;
+            --cream-100: #FDF8EE;
+            --cream-200: #F7EFE0;
+            --cream-300: #EFE1C6;
+            --text-dark: #3D2F27;
+            --text-body: #4A3B32;
+            --text-muted: #6B584C;
+            --peach-100: #FFE8D6;
+            --peach-400: #FF9E7D;
+            --peach-500: #FF7E5F;
+            --peach-600: #F26B4B;
+            --mint-100: #E2F8F0;
+            --mint-500: #2CC092;
+            --sky-100: #E0F2FE;
+            --sky-500: #0EA5E9;
+            --amber-100: #FEF3C7;
+            --amber-300: #FDE68A;
+            --amber-500: #F59E0B;
+            --font-display: ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', 'Arial Rounded MT Bold', Calibri, source-sans-pro, sans-serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            height: 100dvh;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--cream-50);
+            color: var(--text-body);
+            font-family: var(--font-sans);
+            background-image: radial-gradient(var(--cream-300) 1px, transparent 1px);
+            background-size: 26px 26px;
+            -webkit-font-smoothing: antialiased;
         }
 
         body {
-            background: var(--bg-gradient);
-            color: #2B2124;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* Glassmorphism Card Container */
-        .glass-card {
-            background: rgba(255, 253, 249, 0.88);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            box-shadow: 0 22px 55px -15px rgba(200, 109, 126, 0.16), 0 4px 16px -2px rgba(43, 33, 36, 0.04);
-        }
-
-        /* Smooth Page & Element Transitions */
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(12px) scale(0.99);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-        .page-transition {
-            animation: fadeSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        }
-
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-7px); }
-        }
-        .animate-float-slow {
-            animation: floatSlow 4.2s ease-in-out infinite;
-        }
-
-        @keyframes giftWiggle {
-            0%, 100% { transform: rotate(0deg) scale(1); }
-            20% { transform: rotate(-3deg) scale(1.03); }
-            40% { transform: rotate(3deg) scale(1.03); }
-            60% { transform: rotate(-2deg) scale(1.02); }
-            80% { transform: rotate(2deg) scale(1.02); }
-        }
-        .animate-gift-wiggle {
-            animation: giftWiggle 2.4s ease-in-out infinite;
-        }
-
-        @keyframes glassSweep {
-            0% { transform: translateX(-140%) rotate(28deg); }
-            100% { transform: translateX(240%) rotate(28deg); }
-        }
-        .watch-sapphire-glint {
-            animation: glassSweep 5.5s ease-in-out infinite;
-        }
-
-        /* 3D Flip Effect for Watch Front / Caseback Engraving */
-        .watch-flip-scene {
-            perspective: 1100px;
-        }
-        .watch-flip-inner {
-            position: relative;
+        /* Pure HTML5 Canvas Confetti Overlay */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
             width: 100%;
             height: 100%;
-            transition: transform 0.75s cubic-bezier(0.34, 1.36, 0.64, 1);
-            transform-style: preserve-3d;
+            pointer-events: none;
+            z-index: 999;
         }
-        .watch-flip-inner.is-flipped {
-            transform: rotateY(180deg);
+
+        /* =========================================================
+           HEADER & NAVIGATION
+           ========================================================= */
+        .app-header {
+            flex-shrink: 0;
+            background: rgba(255, 253, 248, 0.96);
+            border-bottom: 1px solid var(--cream-300);
+            box-shadow: 0 2px 10px rgba(74, 59, 50, 0.05);
+            z-index: 40;
         }
-        .watch-face-front,
-        .watch-face-back {
+
+        .header-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 12px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(255, 126, 95, 0.3);
+        }
+
+        .brand-text {
+            min-width: 0;
+            line-height: 1.2;
+        }
+
+        .brand-text h1 {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .status-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--mint-100);
+            color: #1A8463;
+            border: 1px solid #B8ECD9;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--mint-500);
+            animation: pulseDot 1.6s infinite ease-in-out;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.8); }
+        }
+
+        .btn-confetti-sm {
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: var(--peach-500);
+            color: #fff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+            box-shadow: 0 2px 6px rgba(255, 126, 95, 0.25);
+            transition: transform 0.15s, background 0.15s;
+        }
+
+        .btn-confetti-sm:hover { background: var(--peach-600); }
+        .btn-confetti-sm:active { transform: scale(0.95); }
+
+        .nav-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 12px 8px;
+        }
+
+        .stage-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            background: rgba(247, 239, 224, 0.9);
+            padding: 4px;
+            border-radius: 12px;
+            border: 1px solid var(--cream-300);
+        }
+
+        .stage-nav-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            padding: 6px 4px;
+            border-radius: 8px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 11px;
+            color: #7A6658;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .stage-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.65);
+        }
+
+        .stage-nav-btn.active {
+            background: #FFFFFF;
+            color: var(--text-dark);
+            border-color: var(--cream-300);
+            box-shadow: 0 1px 4px rgba(74, 59, 50, 0.08);
+        }
+
+        /* =========================================================
+           MAIN STAGE CONTAINER & STRICT TAB ISOLATION
+           ========================================================= */
+        .app-main {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 8px 12px 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stage-section {
+            display: none !important;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .stage-section.stage-active {
+            display: flex !important;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+            animation: fadeInStage 0.3s ease-out;
+        }
+
+        @keyframes fadeInStage {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           SECTION 1: WELCOME TAB
+           ========================================================= */
+        .welcome-hero {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FFF5E4 0%, #FFFDF8 50%, #EBF9F4 100%);
+            border: 2px solid var(--cream-300);
+            box-shadow: 0 4px 16px rgba(74, 59, 50, 0.05);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .balloon-layer {
             position: absolute;
             inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .balloon {
+            position: absolute;
+            pointer-events: none;
+            animation: floatBalloon 5s ease-in-out infinite;
+        }
+
+        .balloon-1 { top: 10px; left: 16px; width: 42px; opacity: 0.85; }
+        .balloon-2 { top: 14px; right: 18px; width: 42px; opacity: 0.85; animation-delay: 1.2s; animation-duration: 6s; }
+        .balloon-3 { bottom: 10px; right: 60px; width: 36px; opacity: 0.78; animation-delay: 2.2s; animation-duration: 5.5s; }
+        .balloon-4 { bottom: 10px; left: 50px; width: 34px; opacity: 0.78; animation-delay: 0.7s; animation-duration: 6.5s; }
+
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .release-pill {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--cream-300);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--peach-500);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(24px, 5vw, 44px);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.12;
+        }
+
+        .hero-name-gradient {
+            background: linear-gradient(90deg, #FF7E5F, #F59E0B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            font-size: clamp(12px, 1.8vw, 15px);
+            color: var(--text-muted);
+            line-height: 1.4;
+            max-width: 480px;
+        }
+
+        .hero-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-top: 2px;
+        }
+
+        .name-input {
+            width: 220px;
+            max-width: 100%;
+            padding: 8px 12px;
+            border-radius: 12px;
+            background: #FFFFFF;
+            border: 2px solid var(--cream-300);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            text-align: center;
+            outline: none;
+        }
+
+        .name-input:focus {
+            border-color: var(--peach-400);
+        }
+
+        .btn-primary {
+            border: none;
+            cursor: pointer;
+            padding: 9px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 13px;
+            box-shadow: 0 3px 8px rgba(255, 126, 95, 0.28);
+            transition: transform 0.15s;
+        }
+
+        .btn-primary:active { transform: scale(0.95); }
+
+        .wishes-grid {
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .wish-card {
+            background: #FFFFFF;
+            border: 1px solid var(--cream-300);
+            border-radius: 16px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .wish-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .wish-text {
+            min-width: 0;
+        }
+
+        .wish-text h4 {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .wish-text p {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .quick-jumps {
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .jump-card {
+            border: 1px solid var(--cream-300);
+            cursor: pointer;
+            border-radius: 16px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            text-align: left;
+            transition: transform 0.15s;
+        }
+
+        .jump-card:active { transform: scale(0.97); }
+        .jump-cake { background: linear-gradient(135deg, #FFF9F2, #FFEFE2); }
+        .jump-dance { background: linear-gradient(135deg, #F0FBF7, #E3F4FD); }
+        .jump-wisdom { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); border-color: var(--amber-300); }
+
+        .jump-card strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: 12px;
+            color: var(--text-dark);
+        }
+
+        .jump-card small {
+            display: none;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           SECTION 2: CAKE STAGE TAB
+           ========================================================= */
+        .cake-card {
+            background: #FFFFFF;
+            border: 2px solid var(--cream-300);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 760px;
+            height: 100%;
+            min-height: 0;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 18px rgba(74, 59, 50, 0.06);
+            overflow: hidden;
+        }
+
+        .cake-header {
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .cake-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--text-dark);
+        }
+
+        .cake-header p {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .cake-svg-wrap {
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #birthday-cake-svg {
+            height: 100%;
+            width: auto;
+            max-height: 100%;
+            max-width: 100%;
+            overflow: visible;
+        }
+
+        /* Cake & Boy Animations */
+        .boy-upper-body {
+            transform-origin: 200px 150px;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .boy-leaning { transform: translateY(14px) scale(1.04); }
+        .knife-arm {
+            transform-origin: 265px 135px;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .knife-cutting { transform: rotate(-42deg) translate(-18px, 28px); }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+            50% { transform: scale(0.95, 1.07) rotate(2deg); opacity: 0.92; }
+        }
+        .flame { transform-origin: center bottom; animation: flicker 0.55s infinite ease-in-out; }
+        .flame-out { opacity: 0; transform: scale(0); transition: all 0.35s ease-out; }
+
+        @keyframes smokePuff {
+            0% { transform: translateY(0) scale(0.5); opacity: 0.75; }
+            100% { transform: translateY(-28px) scale(2); opacity: 0; }
+        }
+        .smoke { animation: smokePuff 1.1s ease-out forwards; }
+
+        @keyframes puffWind {
+            0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+            40% { opacity: 0.9; }
+            100% { opacity: 0; transform: translate(0, 26px) scale(1.6); }
+        }
+        .air-puff { animation: puffWind 0.9s ease-out forwards; }
+
+        .cake-controls {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .cake-btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-sky {
+            border: none;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #38BDF8, #0EA5E9);
+            color: #fff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+            flex: 1;
+            min-width: 120px;
+            max-width: 180px;
+        }
+
+        .btn-peach {
+            border: none;
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--peach-400), var(--peach-500));
+            color: #fff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+            flex: 1;
+            min-width: 120px;
+            max-width: 180px;
+        }
+
+        .btn-cream {
+            border: 1px solid var(--cream-300);
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 12px;
+            background: var(--cream-200);
+            color: #5C4B40;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .cake-audio-bar {
+            background: var(--cream-100);
+            border: 1px solid var(--cream-300);
+            border-radius: 12px;
+            padding: 6px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .cake-audio-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .cake-audio-info span:last-child {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mini-btn {
+            border: 1px solid var(--cream-300);
+            background: #FFFFFF;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        /* =========================================================
+           SECTION 3: DANCE ZONE TAB (4 FULL HUMAN BODY DANCERS)
+           ========================================================= */
+        .party-stage {
+            flex: 1;
+            min-height: 0;
+            border-radius: 24px;
+            background: linear-gradient(180deg, #FFF4E6 0%, #FFFDF8 55%, #EBF9F4 100%);
+            border: 2px solid var(--cream-300);
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .party-stage.boost-beat {
+            animation: warmPulse 1.6s infinite linear;
+            box-shadow: 0 10px 28px -8px rgba(255, 126, 95, 0.35);
+        }
+
+        @keyframes warmPulse {
+            0%, 100% { background: #FFF4E6; }
+            33% { background: #FFE8EC; }
+            66% { background: #E8F8F2; }
+        }
+
+        .party-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .mood-pill {
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid var(--cream-300);
+            font-size: 11px;
+            font-weight: 700;
+            color: #5C4B40;
+        }
+
+        .boost-btn {
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 2px solid var(--peach-400);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--text-dark);
+        }
+
+        .eq-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 6px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .eq-bar {
+            width: 7px;
+            border-radius: 999px;
+            height: 22%;
+            animation: eqBounce 0.7s ease-in-out infinite;
+        }
+
+        .eq-paused .eq-bar {
+            animation-play-state: paused;
+            height: 22% !important;
+        }
+
+        .boost-beat .eq-bar {
+            animation-duration: 0.32s;
+        }
+
+        @keyframes eqBounce {
+            0%, 100% { height: 22%; }
+            50% { height: 100%; }
+        }
+
+        /* 4 Full Human Body SVG Dancers */
+        .dancers-grid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            align-items: end;
+            justify-items: center;
+            overflow: hidden;
+            padding-top: 4px;
+        }
+
+        .dancer-slot {
+            height: 100%;
+            max-height: 185px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 0;
+        }
+
+        .dancer-svg {
+            height: calc(100% - 22px);
+            width: auto;
+            max-width: 100%;
+            overflow: visible;
+        }
+
+        .dancer-name-tag {
+            margin-top: 2px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid var(--cream-300);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+        }
+
+        /* Human Dance Animations (Activated ONLY when .dancing is on #party-stage) */
+        .arm-left, .arm-right, .leg-left, .leg-right, .head-group, .body-bounce {
+            transform-box: fill-box;
+        }
+        .arm-left, .arm-right {
+            transition: transform 0.3s ease-out;
+        }
+        .arm-left { transform-origin: right top; }
+        .arm-right { transform-origin: left top; }
+        .leg-left { transform-origin: center top; }
+        .leg-right { transform-origin: center top; }
+        .head-group { transform-origin: center bottom; }
+        .body-bounce { transform-origin: center bottom; }
+
+        .dancing .body-bounce { animation: bodyStep 0.56s ease-in-out infinite; }
+        .dancing .head-group { animation: headBob 0.56s ease-in-out infinite; }
+        .dancing .arm-left { animation: armWaveL 0.56s ease-in-out infinite; }
+        .dancing .arm-right { animation: armWaveR 0.56s ease-in-out infinite; }
+        .dancing .leg-left { animation: legStepL 0.56s ease-in-out infinite; }
+        .dancing .leg-right { animation: legStepR 0.56s ease-in-out infinite; }
+
+        .dancing .dancer-delay-1 * { animation-delay: 0.14s !important; }
+        .dancing .dancer-delay-2 * { animation-delay: 0.28s !important; }
+        .dancing .dancer-delay-3 * { animation-delay: 0.08s !important; }
+
+        .boost-beat.dancing .body-bounce,
+        .boost-beat.dancing .head-group,
+        .boost-beat.dancing .arm-left,
+        .boost-beat.dancing .arm-right,
+        .boost-beat.dancing .leg-left,
+        .boost-beat.dancing .leg-right {
+            animation-duration: 0.34s;
+        }
+
+        @keyframes bodyStep {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes headBob {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        /* Hands-in-the-air upward celebration wave (pivoted at shoulders) */
+        @keyframes armWaveL {
+            0%, 100% { transform: rotate(132deg); }
+            50% { transform: rotate(165deg); }
+        }
+        @keyframes armWaveR {
+            0%, 100% { transform: rotate(-165deg); }
+            50% { transform: rotate(-132deg); }
+        }
+        @keyframes legStepL {
+            0%, 100% { transform: rotate(8deg); }
+            50% { transform: rotate(-10deg); }
+        }
+        @keyframes legStepR {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(8deg); }
+        }
+
+        /* Compact Party DJ Booth */
+        .dj-booth {
+            flex-shrink: 0;
+            background: #FFFFFF;
+            border: 2px solid var(--cream-300);
+            border-radius: 20px;
+            padding: 10px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .dj-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .dj-top-row h3 {
+            font-family: var(--font-display);
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .dj-pickers {
+            display: flex;
+            gap: 6px;
+        }
+
+        .file-pill {
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .file-pill-peach { background: var(--peach-500); color: #fff; }
+        .file-pill-cream { background: var(--cream-200); color: var(--text-dark); border: 1px solid var(--cream-300); }
+
+        .dj-dropdown-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+        }
+
+        .song-select, .song-add-input {
+            width: 100%;
+            padding: 6px 10px;
+            border-radius: 10px;
+            background: var(--cream-50);
+            border: 1px solid var(--cream-300);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-dark);
+            outline: none;
+        }
+
+        .song-add-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-add-mint {
+            border: none;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 10px;
+            background: var(--mint-500);
+            color: #FFFFFF;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .dj-player-bar {
+            background: var(--cream-100);
+            border: 1px solid var(--cream-300);
+            border-radius: 14px;
+            padding: 6px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .dj-player-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .now-playing {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .transport-btns {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .t-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--cream-300);
+            background: #FFFFFF;
+            cursor: pointer;
+            font-size: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-        .watch-face-back {
-            transform: rotateY(180deg);
+
+        .t-btn-play {
+            background: var(--peach-500);
+            color: #FFFFFF;
+            border-color: var(--peach-500);
         }
 
-        /* Confetti Particle */
-        .confetti-piece {
-            position: fixed;
-            top: -20px;
-            z-index: 9999;
-            pointer-events: none;
-            animation: confettiFall linear forwards;
+        #party-audio {
+            width: 100%;
+            height: 28px;
         }
-        @keyframes confettiFall {
-            0% {
-                transform: translateY(0) rotate(0deg) scale(1);
-                opacity: 1;
-            }
-            85% {
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(105vh) rotate(720deg) scale(0.8);
-                opacity: 0;
-            }
+
+        .dj-note {
+            font-size: 10px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================
+           SECTION 4: WISDOM TAB
+           ========================================================= */
+        .wisdom-hero {
+            flex: 1;
+            min-height: 0;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #FFFDF4 0%, #FFF6E0 55%, #FFEED6 100%);
+            border: 2px solid var(--amber-300);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+        }
+
+        .wisdom-quote {
+            font-family: var(--font-display);
+            font-size: clamp(18px, 3.2vw, 30px);
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+            max-width: 680px;
+        }
+
+        .wisdom-pill {
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--amber-300);
+            font-size: 12px;
+            font-weight: 700;
+            color: #B45309;
+        }
+
+        .wisdom-grid {
+            flex-shrink: 0;
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 8px;
+        }
+
+        .wisdom-card {
+            background: #FFFFFF;
+            border: 1px solid var(--cream-300);
+            border-radius: 16px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .wisdom-card h3 {
+            font-family: var(--font-display);
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+
+        .wisdom-card p {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .wisdom-footer {
+            flex-shrink: 0;
+            background: linear-gradient(90deg, #FFF9F2, #EBF9F4);
+            border: 1px solid var(--cream-300);
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .wisdom-footer p {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-body);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* =========================================================
+           RESPONSIVE BREAKPOINTS (TABLET & DESKTOP)
+           ========================================================= */
+        @media (min-width: 640px) {
+            .status-badge { display: inline-flex; }
+            .stage-nav-btn { font-size: 12px; padding: 7px 10px; }
+            .wishes-grid { grid-template-columns: repeat(4, 1fr); }
+            .jump-card small { display: block; }
+            .dj-dropdown-row { grid-template-columns: 1.4fr 1fr; }
+            .wisdom-grid { grid-template-columns: repeat(3, 1fr); }
+            .wisdom-card { flex-direction: column; align-items: flex-start; gap: 6px; }
+            .dancer-name-tag { font-size: 11px; padding: 2px 10px; }
+            .balloon-1 { width: 54px; left: 32px; }
+            .balloon-2 { width: 54px; right: 36px; }
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col items-center pb-12 selection:bg-roseGold/20 selection:text-roseDeep">
+<body>
 
-    <!-- STICKY / FLOATING COMPACT TOP NAVIGATION BAR (Mobile & Laptop Friendly) -->
-    <header class="sticky top-0 z-40 w-full bg-cream/85 backdrop-blur-md border-b border-cardBorder/80">
-        <div class="max-w-[960px] mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-            <!-- Brand Title -->
-            <button type="button" onclick="switchPage(1)" class="flex items-center gap-1.5 text-left group">
-                <span class="text-lg sm:text-xl">🎂</span>
-                <span class="font-serif font-bold text-base sm:text-lg text-charcoal tracking-tight group-hover:text-roseDeep transition">
-                    For Sister Pooja <span class="text-roseGold">😊</span>
-                </span>
-            </button>
+    <!-- Pure HTML5 Canvas Confetti Layer -->
+    <canvas id="confetti-canvas"></canvas>
 
-            <!-- Right Controls: ISL/ASL Toggle + Clean 2-Tab Pill Switcher -->
-            <div class="flex items-center gap-2">
-                <div class="inline-flex bg-cream p-0.5 rounded-full border border-cardBorder" role="group" aria-label="Header Sign Language Toggle">
-                    <button 
-                        type="button" 
-                        id="header-mode-asl" 
-                        onclick="setSignMode('ASL')" 
-                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white"
-                    >
-                        ASL
-                    </button>
-                    <button 
-                        type="button" 
-                        id="header-mode-isl" 
-                        onclick="setSignMode('ISL')" 
-                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal"
-                    >
-                        ISL
-                    </button>
+    <!-- Header & Navigation -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon">🎂</div>
+                <div class="brand-text">
+                    <h1>Developer Birthday Hub</h1>
+                    <p>Zero Bugs • 100% Celebration</p>
                 </div>
-
-                <nav aria-label="Birthday Gift Card Pages" class="inline-flex items-center bg-blushBg p-1 rounded-full border border-cardBorder shadow-2xs">
-                    <button 
-                        type="button" 
-                        id="tab-btn-1" 
-                        onclick="switchPage(1)" 
-                        class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap"
-                    >
-                        1. Sign Wish 🤟
-                    </button>
-                    <button 
-                        type="button" 
-                        id="tab-btn-2" 
-                        onclick="switchPage(2)" 
-                        class="px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap"
-                    >
-                        2. Watch Gift ⌚
-                    </button>
-                </nav>
             </div>
+            <div class="header-actions">
+                <span class="status-badge">
+                    <span class="status-dot"></span>
+                    Uptime: 100% Happy
+                </span>
+                <button class="btn-confetti-sm" onclick="fireBigConfetti()">✨ Confetti</button>
+            </div>
+        </div>
+
+        <div class="nav-wrap">
+            <nav class="stage-nav" aria-label="Celebration Sections">
+                <button id="nav-welcome" class="stage-nav-btn active" onclick="goToStage('welcome')">🎈 <span>Welcome</span></button>
+                <button id="nav-cake" class="stage-nav-btn" onclick="goToStage('cake')">🎂 <span>Cake Stage</span></button>
+                <button id="nav-dance" class="stage-nav-btn" onclick="goToStage('dance')">🎧 <span>Dance Zone</span></button>
+                <button id="nav-wisdom" class="stage-nav-btn" onclick="goToStage('wisdom')">🌟 <span>Wisdom</span></button>
+            </nav>
         </div>
     </header>
 
-    <!-- MAIN FLUID CONTAINER (max-width: 960px) -->
-    <main class="w-full max-w-[960px] mx-auto px-3.5 sm:px-6 pt-5 sm:pt-8">
+    <!-- Viewport-Locked Main Container -->
+    <main class="app-main">
 
-        <!-- ===================================================================== -->
-        <!-- PAGE 1: FULL SIGN LANGUAGE BIRTHDAY WISH ("HAPPY BIRTHDAY POOJA")    -->
-        <!-- ===================================================================== -->
-        <section id="page-1" class="glass-card rounded-[1.75rem] sm:rounded-[2.25rem] border border-cardBorder overflow-hidden page-transition">
-            <!-- Top Rose-Gold Shimmer Bar -->
-            <div class="h-1.5 w-full bg-gradient-to-r from-roseGold/40 via-goldFoil to-roseGold/40"></div>
-
-            <div class="p-5 sm:p-9 lg:p-11 space-y-8 sm:space-y-10">
-                
-                <!-- 1. Hero Greeting Header -->
-                <div class="text-center space-y-3 max-w-2xl mx-auto">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldSoft border border-goldFoil/30 text-xs font-semibold tracking-wider uppercase text-charcoal">
-                        ✨ Happy Birthday Pooja in Sign Language 🤟😊
-                    </span>
-                    <h1 style="font-size: clamp(1.85rem, 4.4vw, 3.1rem);" class="font-serif font-bold text-charcoal leading-[1.15] tracking-tight">
-                        Happy Birthday, <span class="italic text-roseDeep">Pooja!</span> 🎂🎉😊
-                    </h1>
-                    <p style="font-size: clamp(0.95rem, 2vw, 1.08rem);" class="text-mutedText leading-relaxed">
-                        The entire phrase <strong class="text-charcoal">“HAPPY BIRTHDAY POOJA”</strong> spelled out in Sign Language for our cheerful sister! 🌟👯‍♀️✨
-                    </p>
+        <!-- ========================================= -->
+        <!-- SECTION 1: WELCOME (NO HUMAN DANCERS)     -->
+        <!-- ========================================= -->
+        <section id="stage-welcome" class="stage-section stage-active">
+            <div class="welcome-hero">
+                <div class="balloon-layer" aria-hidden="true">
+                    <svg class="balloon balloon-1" viewBox="0 0 60 90">
+                        <ellipse cx="30" cy="30" rx="22" ry="26" fill="#FF9E7D"/>
+                        <path d="M30 56 Q22 72 32 88" stroke="#D97A5C" stroke-width="2" fill="none"/>
+                        <ellipse cx="22" cy="20" rx="5" ry="9" fill="#FFF" opacity="0.4" transform="rotate(-20 22 20)"/>
+                    </svg>
+                    <svg class="balloon balloon-2" viewBox="0 0 60 90">
+                        <ellipse cx="30" cy="30" rx="22" ry="26" fill="#5AC8FA"/>
+                        <path d="M30 56 Q36 72 28 88" stroke="#4CA8D1" stroke-width="2" fill="none"/>
+                        <ellipse cx="22" cy="20" rx="5" ry="9" fill="#FFF" opacity="0.4" transform="rotate(-20 22 20)"/>
+                    </svg>
+                    <svg class="balloon balloon-3" viewBox="0 0 60 90">
+                        <ellipse cx="30" cy="30" rx="22" ry="26" fill="#52D1A0"/>
+                        <path d="M30 56 Q25 70 30 88" stroke="#3FB084" stroke-width="2" fill="none"/>
+                        <ellipse cx="22" cy="20" rx="5" ry="9" fill="#FFF" opacity="0.4" transform="rotate(-20 22 20)"/>
+                    </svg>
+                    <svg class="balloon balloon-4" viewBox="0 0 60 90">
+                        <ellipse cx="30" cy="30" rx="22" ry="26" fill="#FFD166"/>
+                        <path d="M30 56 Q35 70 29 88" stroke="#D9AF4C" stroke-width="2" fill="none"/>
+                        <ellipse cx="22" cy="20" rx="5" ry="9" fill="#FFF" opacity="0.4" transform="rotate(-20 22 20)"/>
+                    </svg>
                 </div>
 
-                <!-- 2. Featured Sign Language Stage for FULL PHRASE "HAPPY BIRTHDAY POOJA" -->
-                <div class="bg-blushBg/75 rounded-3xl border border-cardBorder p-4 sm:p-8 space-y-6">
-                    
-                    <!-- Controls Header: ASL / ISL Toggle, Full Phrase Auto-Spell, Play/Pause, Replay & Speed -->
-                    <div class="flex flex-wrap items-center justify-between gap-2.5">
-                        <div class="inline-flex bg-cream p-1 rounded-full border border-cardBorder" role="group" aria-label="Sign Language Mode">
-                            <button 
-                                type="button" 
-                                id="mode-asl" 
-                                onclick="setSignMode('ASL')" 
-                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white"
-                            >
-                                ASL (One-Hand)
-                            </button>
-                            <button 
-                                type="button" 
-                                id="mode-isl" 
-                                onclick="setSignMode('ISL')" 
-                                class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal"
-                            >
-                                ISL (Indian Sign)
-                            </button>
-                        </div>
-
-                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                            <button 
-                                type="button" 
-                                onclick="autoSpellFullPhrase()" 
-                                class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs font-semibold shadow-2xs transition active:scale-95"
-                            >
-                                <span>🤟</span>
-                                <span>Auto-Spell Full Phrase</span>
-                            </button>
-
-                            <button 
-                                type="button" 
-                                id="play-pause-btn" 
-                                onclick="togglePlayPause()" 
-                                class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs transition active:scale-95"
-                            >
-                                <span id="play-pause-icon">⏸️</span>
-                                <span id="play-pause-label">Pause</span>
-                            </button>
-
-                            <button 
-                                type="button" 
-                                onclick="replayPhrase()" 
-                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs transition active:scale-95"
-                            >
-                                <span>🔁</span>
-                                <span>Replay</span>
-                            </button>
-
-                            <button 
-                                type="button" 
-                                id="speed-toggle-btn" 
-                                onclick="cycleSignSpeed()" 
-                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 border border-goldFoil/30 text-xs font-bold text-charcoal transition active:scale-95"
-                                title="Toggle spelling speed"
-                            >
-                                <span>⚡</span>
-                                <span id="speed-label">1.0x</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Center Stage: Clean Vector Hand Illustration + Big Letter & Word Indicator -->
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-cream rounded-2xl border border-cardBorder/80 p-5 sm:p-7">
-                        
-                        <!-- Clean Anatomical Vector Hand Canvas -->
-                        <div class="md:col-span-6 flex items-center justify-center">
-                            <div id="sign-svg-container" class="w-52 h-52 sm:w-60 sm:h-60 rounded-2xl bg-gradient-to-b from-blushBg/60 to-cream border border-cardBorder/60 flex items-center justify-center p-3 shadow-inner">
-                                <!-- Rendered dynamically via JS -->
-                            </div>
-                        </div>
-
-                        <!-- Big Letter Indicator, Current Word & Plain-English Step Instruction -->
-                        <div class="md:col-span-6 text-center md:text-left space-y-3">
-                            <div class="inline-flex items-center gap-3">
-                                <span id="active-letter-badge" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-roseGold text-white font-serif text-3xl sm:text-4xl font-bold flex items-center justify-center shadow-sm">
-                                    H
-                                </span>
-                                <div class="text-left">
-                                    <p class="text-[11px] uppercase tracking-widest text-goldFoil font-bold">
-                                        Word: <span id="active-word-label" class="text-roseDeep">HAPPY</span> • Step <span id="letter-step-num">1</span> of <span id="letter-total-num">17</span>
-                                    </p>
-                                    <p class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Signing “<span id="active-letter-word">H</span>”</p>
-                                </div>
-                            </div>
-
-                            <p id="sign-step-instruction" class="text-sm sm:text-base text-charcoal/90 font-medium leading-relaxed bg-blushBg/60 rounded-xl p-3.5 border border-cardBorder/70">
-                                H — Extend index & middle fingers together horizontally 😊
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Full Phrase Word & Letter Strip: H-A-P-P-Y   B-I-R-T-H-D-A-Y   P-O-O-J-A -->
-                    <div class="bg-cream/90 rounded-2xl border border-cardBorder/80 p-4 sm:p-5 space-y-4">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-bold uppercase tracking-wider text-charcoal">
-                                Full Phrase Strip: HAPPY BIRTHDAY POOJA 🎂😊
-                            </span>
-                            <span class="text-[11px] text-mutedText">Tap any letter to inspect its sign 👆✨</span>
-                        </div>
-
-                        <div id="phrase-letter-strip" class="flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-7 gap-y-3" role="group" aria-label="Full phrase sign language letters for Happy Birthday Pooja">
-                            <!-- Dynamically rendered into word groups: HAPPY, BIRTHDAY, POOJA -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3. Three Whole-Word Birthday Sign Cards (Strictly NO "I love you") -->
-                <div class="space-y-4">
-                    <div class="text-center">
-                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Three Special Birthday Signs 💐😊</h2>
-                        <p class="text-xs sm:text-sm text-mutedText mt-1">Celebrating our wonderful sister Pooja today! 🌟🎉</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <!-- Card 1: Happy Birthday -->
-                        <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
-                            <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                🎂😊
-                            </div>
-                            <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Happy Birthday 🎂😊</h3>
-                                <p class="text-xs text-mutedText leading-relaxed">
-                                    Open hand brushing forward with a big cheerful smile — <span class="font-medium text-charcoal">Happy Birthday Pooja! 🎉🥳</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Card 2: Sister -->
-                        <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
-                            <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                👯‍♀️✨
-                            </div>
-                            <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Sister 👯‍♀️✨</h3>
-                                <p class="text-xs text-mutedText leading-relaxed">
-                                    Two L-hands meeting smoothly from chin down — <span class="font-medium text-charcoal">Best sister & smile maker! 😊🌸</span>
-                                </p>
-                            </div>
-                        </article>
-
-                        <!-- Card 3: Best Wishes -->
-                        <article class="bg-cream rounded-2xl border border-cardBorder p-5 flex flex-col items-center text-center space-y-3 hover:border-roseGold/60 transition">
-                            <div class="w-16 h-16 rounded-2xl bg-blushBg flex items-center justify-center text-3xl shadow-2xs">
-                                🌟🎉
-                            </div>
-                            <div class="space-y-1">
-                                <h3 class="font-serif text-xl font-bold text-charcoal">Best Wishes 🌟🎉</h3>
-                                <p class="text-xs text-mutedText leading-relaxed">
-                                    Flat palm moving gently forward with joy — <span class="font-medium text-charcoal">Wishing you endless smiles & success! 😊✨</span>
-                                </p>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-
-                <!-- 4. Cheerful Smiley-Filled Birthday Note Box for Pooja -->
-                <div class="bg-blushBg/80 rounded-3xl border border-cardBorder p-5 sm:p-7 space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-charcoal">Smiley Birthday Note for Pooja 😊💌</h3>
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <button type="button" onclick="setWishPreset('cheerful')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">😊 Cheerful</button>
-                            <button type="button" onclick="setWishPreset('birthday')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">🎂 Birthday Fun</button>
-                            <button type="button" onclick="setWishPreset('wishes')" class="px-3 py-1 rounded-full bg-cream hover:bg-white border border-cardBorder text-xs font-semibold text-charcoal transition active:scale-95">🌟 Best Wishes</button>
-                        </div>
-                    </div>
-
-                    <textarea 
-                        id="wish-note-textarea" 
-                        rows="3" 
-                        class="w-full rounded-2xl bg-cream border border-cardBorder p-4 text-sm sm:text-base text-charcoal leading-relaxed focus:outline-none focus:ring-2 focus:ring-roseGold/50 resize-none"
-                    >Happy Birthday Pooja! 🎂🥳😊 May your day shine with big smiles 😊, joyful moments 🎉, and bright dreams ✨👯‍♀️🌟</textarea>
-
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                        <span id="page1-copy-feedback" class="text-xs font-semibold text-roseDeep min-h-[1rem]"></span>
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                            <button 
-                                type="button" 
-                                onclick="openPresentCardModal()" 
-                                class="px-5 py-2.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 border border-goldFoil/30 text-charcoal text-xs sm:text-sm font-semibold transition active:scale-95"
-                            >
-                                Present Card 🎁😊
-                            </button>
-                            <button 
-                                type="button" 
-                                onclick="copyPage1Wish()" 
-                                class="px-5 py-2.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold shadow-2xs transition active:scale-95"
-                            >
-                                Copy Wish 📋
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 5. Prominent CTA Button to Open Page 2 (Watch Gift) -->
-                <div class="pt-1">
-                    <button 
-                        type="button" 
-                        onclick="switchPage(2)" 
-                        class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-roseGold via-roseDeep to-roseGold text-white font-semibold text-sm sm:text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 active:scale-[0.99] flex items-center justify-center gap-2"
-                    >
-                        <span>Open Page 2: Birthday Watch Gift ⌚🎁😊</span>
-                        <span class="text-lg">→</span>
-                    </button>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- PAGE 2: LUXURY WRIST WATCH BIRTHDAY GIFT CARD                         -->
-        <!-- ===================================================================== -->
-        <section id="page-2" class="hidden glass-card rounded-[1.75rem] sm:rounded-[2.25rem] border border-cardBorder overflow-hidden page-transition">
-            <!-- Top Gold Shimmer Bar -->
-            <div class="h-1.5 w-full bg-gradient-to-r from-goldFoil/40 via-roseGold to-goldFoil/40"></div>
-
-            <div class="p-5 sm:p-9 lg:p-11 space-y-8">
-                
-                <!-- Page 2 Header -->
-                <div class="text-center space-y-2 max-w-xl mx-auto">
-                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-goldSoft border border-goldFoil/30 text-xs font-semibold tracking-wider uppercase text-charcoal">
-                        🎁 Birthday Gift Surprise ⌚😊
-                    </span>
-                    <h2 style="font-size: clamp(1.85rem, 4.2vw, 2.85rem);" class="font-serif font-bold text-charcoal leading-tight">
-                        Happy Birthday Gift for <span class="italic text-roseDeep">Pooja</span> 🎂✨
+                <div class="welcome-content">
+                    <span class="release-pill">🎊 Release v<span id="version-year">2026</span>.0 • Birthday Build Deployed</span>
+                    <h2 class="hero-title">
+                        Happy Birthday,<br>
+                        <span id="birthday-name-display" class="hero-name-gradient">Developer</span>!
                     </h2>
-                </div>
-
-                <!-- STATE A: INTERACTIVE 3D-STYLE GIFT BOX (Tap to Unwrap) -->
-                <div id="gift-box-stage" class="bg-blushBg/80 rounded-3xl border-2 border-dashed border-roseGold/45 p-8 sm:p-14 text-center space-y-6">
-                    <div 
-                        onclick="unwrapGift()" 
-                        role="button" 
-                        tabindex="0" 
-                        aria-label="For Pooja 😊🎁 — Tap to Unwrap ✨"
-                        class="cursor-pointer group inline-flex flex-col items-center space-y-5 focus:outline-none"
-                    >
-                        <!-- 3D-Style Gift Box Illustration -->
-                        <div class="relative w-36 h-36 sm:w-44 sm:h-44 animate-gift-wiggle">
-                            <div class="absolute inset-2 rounded-full bg-roseGold/20 blur-xl group-hover:bg-goldFoil/30 transition"></div>
-                            
-                            <svg viewBox="0 0 200 200" class="w-full h-full relative z-10 drop-shadow-lg">
-                                <!-- Box Base -->
-                                <rect x="34" y="82" width="132" height="96" rx="14" fill="#C86D7E"/>
-                                <rect x="34" y="82" width="66" height="96" rx="14" fill="#D67B8C" opacity="0.5"/>
-                                <!-- Vertical Gold Ribbon on Base -->
-                                <rect x="88" y="82" width="24" height="96" fill="#F3D98B"/>
-                                <rect x="93" y="82" width="14" height="96" fill="#D4AF37"/>
-                                
-                                <!-- Box Lid -->
-                                <rect x="26" y="58" width="148" height="28" rx="10" fill="#A94F61"/>
-                                <!-- Horizontal Gold Ribbon on Lid -->
-                                <rect x="88" y="58" width="24" height="28" fill="#D4AF37"/>
-                                
-                                <!-- Ribbon Bow Loops -->
-                                <path d="M100 58 C76 26, 46 38, 66 58 Z" fill="#F3D98B" stroke="#D4AF37" stroke-width="2"/>
-                                <path d="M100 58 C124 26, 154 38, 134 58 Z" fill="#F3D98B" stroke="#D4AF37" stroke-width="2"/>
-                                <circle cx="100" cy="56" r="9" fill="#D4AF37"/>
-                                
-                                <!-- Gift Tag -->
-                                <g transform="rotate(10 145 96)">
-                                    <rect x="130" y="92" width="54" height="26" rx="6" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1.5"/>
-                                    <text x="157" y="109" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="700" fill="#2B2124">Pooja 😊🎁</text>
-                                </g>
-                            </svg>
-                        </div>
-
-                        <!-- Gift Tag Pill -->
-                        <div class="space-y-2">
-                            <span class="inline-block px-5 py-2.5 rounded-full bg-charcoal group-hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold shadow-md transition">
-                                For Pooja 😊🎁 — Tap to Unwrap ✨
-                            </span>
-                            <p class="text-xs text-mutedText">Tap the gift box to reveal your birthday wrist watch! ⌚🎉😊</p>
-                        </div>
+                    <p class="hero-sub">
+                        Today all tickets are closed, meetings are postponed, and the only priority sprint is celebrating <strong>you</strong>!
+                    </p>
+                    <div class="hero-controls">
+                        <input type="text" id="name-input" class="name-input" value="Developer" maxlength="28" oninput="updateBirthdayName(this.value)" placeholder="Enter birthday name">
+                        <button class="btn-primary" onclick="fireBigConfetti()">🎉 Pop Confetti!</button>
                     </div>
                 </div>
+            </div>
 
-                <!-- STATE B: REVEALED LUXURY WRIST WATCH SHOWCASE (Side-by-side on Laptop, Stacked on Phone) -->
-                <div id="watch-reveal-stage" class="hidden space-y-6">
-                    
-                    <div class="bg-blushBg/65 rounded-3xl border border-cardBorder p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
-                        
-                        <!-- LEFT / TOP COLUMN: REALISTIC LIVE-TICKING LUXURY WATCH + FLIP VIEW -->
-                        <div class="lg:col-span-5 flex flex-col items-center space-y-4">
-                            
-                            <!-- 3D Flip Container (Front Dial <-> Back Case Engraving) -->
-                            <div class="watch-flip-scene w-64 h-80 sm:w-72 sm:h-[21.5rem]">
-                                <div id="watch-flip-card" class="watch-flip-inner">
-                                    
-                                    <!-- FRONT FACE: LUXURY WRIST WATCH -->
-                                    <div class="watch-face-front rounded-[2rem] bg-cream border border-cardBorder shadow-inner p-3">
-                                        <svg viewBox="0 0 260 360" class="w-full h-full animate-float-slow drop-shadow-md">
-                                            <defs>
-                                                <linearGradient id="bezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                                    <stop offset="0%" stop-color="#F5CFC7"/>
-                                                    <stop offset="50%" stop-color="#C86D7E"/>
-                                                    <stop offset="100%" stop-color="#8F4352"/>
-                                                </linearGradient>
-                                                <linearGradient id="strapGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                                    <stop offset="0%" stop-color="#DF9EA9"/>
-                                                    <stop offset="50%" stop-color="#F2C2CB"/>
-                                                    <stop offset="100%" stop-color="#D18B97"/>
-                                                </linearGradient>
-                                                <radialGradient id="dialSunburst" cx="45%" cy="38%" r="62%">
-                                                    <stop offset="0%" stop-color="#FFFFFF"/>
-                                                    <stop offset="70%" stop-color="#FFF6F8"/>
-                                                    <stop offset="100%" stop-color="#F5E1E5"/>
-                                                </radialGradient>
-                                                <clipPath id="watchCrystalClip">
-                                                    <circle cx="130" cy="180" r="65"/>
-                                                </clipPath>
-                                            </defs>
-
-                                            <!-- Top Stitched Leather Strap -->
-                                            <path d="M97 22 C97 14, 163 14, 163 22 L159 112 L101 112 Z" fill="url(#strapGrad)" stroke="#5E3A41" stroke-width="1.6"/>
-                                            <line x1="105" y1="24" x2="108" y2="106" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <line x1="155" y1="24" x2="152" y2="106" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <rect x="114" y="10" width="32" height="12" rx="4" fill="none" stroke="url(#bezelGrad)" stroke-width="3.8"/>
-
-                                            <!-- Bottom Stitched Leather Strap -->
-                                            <path d="M101 248 L159 248 L155 336 C154 346, 106 346, 105 336 Z" fill="url(#strapGrad)" stroke="#5E3A41" stroke-width="1.6"/>
-                                            <line x1="108" y1="254" x2="111" y2="332" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <line x1="152" y1="254" x2="149" y2="332" stroke="#FFFDF9" stroke-width="1.2" stroke-dasharray="3.5 3.5" opacity="0.85"/>
-                                            <circle cx="130" cy="286" r="2" fill="#5E3A41" opacity="0.6"/>
-                                            <circle cx="130" cy="301" r="2" fill="#5E3A41" opacity="0.6"/>
-                                            <circle cx="130" cy="316" r="2" fill="#5E3A41" opacity="0.6"/>
-                                            <rect x="98" y="260" width="64" height="10" rx="4" fill="url(#strapGrad)" stroke="#5E3A41" stroke-width="1.4"/>
-
-                                            <!-- 4 Sculpted Watch Lugs -->
-                                            <path d="M90 116 L104 102 L110 122 Z" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.3"/>
-                                            <path d="M170 116 L156 102 L150 122 Z" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.3"/>
-                                            <path d="M90 244 L104 258 L110 238 Z" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.3"/>
-                                            <path d="M170 244 L156 258 L150 238 Z" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.3"/>
-
-                                            <!-- Fluted Crown on Right -->
-                                            <rect x="206" y="171" width="10" height="18" rx="3" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.4"/>
-                                            <line x1="209" y1="175" x2="214" y2="175" stroke="#5E3A41" stroke-width="1.1"/>
-                                            <line x1="209" y1="180" x2="214" y2="180" stroke="#5E3A41" stroke-width="1.1"/>
-                                            <line x1="209" y1="185" x2="214" y2="185" stroke="#5E3A41" stroke-width="1.1"/>
-
-                                            <!-- Polished Outer Bezel & Dial -->
-                                            <circle cx="130" cy="180" r="78" fill="url(#bezelGrad)" stroke="#5E3A41" stroke-width="1.8"/>
-                                            <circle cx="130" cy="180" r="68" fill="#FFFDF9" stroke="#5E3A41" stroke-width="1"/>
-                                            <circle cx="130" cy="180" r="65" fill="url(#dialSunburst)"/>
-                                            <circle cx="130" cy="180" r="59" fill="none" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="1.5 3.2" opacity="0.75"/>
-
-                                            <!-- Roman Numerals & Date Window -->
-                                            <text id="dial-num-12" x="130" y="132" text-anchor="middle" font-family="Playfair Display, serif" font-size="13" font-weight="700" fill="#2B2124">XII</text>
-                                            <text id="dial-num-6" x="130" y="237" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#2B2124">VI</text>
-                                            <text id="dial-num-9" x="79" y="184" text-anchor="middle" font-family="Playfair Display, serif" font-size="12" font-weight="700" fill="#2B2124">IX</text>
-
-                                            <rect x="163" y="173" width="24" height="14" rx="2.5" fill="#FFFDF9" stroke="#D4AF37" stroke-width="1"/>
-                                            <text id="watch-date-text" x="175" y="182.5" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.2" font-weight="700" fill="#2B2124">6 DEC</text>
-
-                                            <!-- Hour Baton Indices -->
-                                            <g stroke="#D4AF37" stroke-width="2" stroke-linecap="round">
-                                                <line x1="158" y1="132" x2="154" y2="139"/>
-                                                <line x1="178" y1="152" x2="171" y2="156"/>
-                                                <line x1="178" y1="208" x2="171" y2="204"/>
-                                                <line x1="158" y1="228" x2="154" y2="221"/>
-                                                <line x1="102" y1="228" x2="106" y2="221"/>
-                                                <line x1="82" y1="208" x2="89" y2="204"/>
-                                                <line x1="82" y1="152" x2="89" y2="156"/>
-                                                <line x1="102" y1="132" x2="106" y2="139"/>
-                                            </g>
-
-                                            <text id="dial-brand-text" x="130" y="152" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="6.4" font-weight="700" letter-spacing="1.4" fill="#A94F61">POOJA • EDITION</text>
-
-                                            <circle cx="130" cy="206" r="13" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.8"/>
-                                            <text x="130" y="209" text-anchor="middle" font-size="9">😊</text>
-
-                                            <!-- LIVE SYNCHRONIZED CLOCK HANDS -->
-                                            <g id="analog-hour" transform="rotate(300 130 180)">
-                                                <polygon points="130,141 133,182 127,182" fill="#2B2124"/>
-                                            </g>
-                                            <g id="analog-minute" transform="rotate(60 130 180)">
-                                                <polygon points="130,124 132.2,183 127.8,183" fill="#2B2124"/>
-                                            </g>
-                                            <g id="analog-second" transform="rotate(180 130 180)">
-                                                <line x1="130" y1="194" x2="130" y2="120" stroke="#C86D7E" stroke-width="1.5" stroke-linecap="round"/>
-                                            </g>
-                                            <circle cx="130" cy="180" r="4" fill="url(#bezelGrad)" stroke="#2B2124" stroke-width="1"/>
-
-                                            <!-- Sapphire Crystal Glint -->
-                                            <g clip-path="url(#watchCrystalClip)" opacity="0.32">
-                                                <rect x="35" y="100" width="22" height="160" fill="#FFFFFF" class="watch-sapphire-glint"/>
-                                            </g>
-                                        </svg>
-                                    </div>
-
-                                    <!-- BACK FACE: ENGRAVED STAINLESS-STEEL CASEBACK -->
-                                    <div class="watch-face-back rounded-[2rem] bg-gradient-to-br from-stone-100 via-zinc-200 to-stone-300 border border-stone-300 shadow-inner p-5 text-center">
-                                        <div class="w-52 h-52 rounded-full bg-gradient-to-tr from-zinc-300 via-white to-zinc-200 border-4 border-zinc-400/70 shadow-md flex flex-col items-center justify-center p-5 space-y-2 relative">
-                                            <div class="absolute inset-2 rounded-full border border-dashed border-zinc-500/40 pointer-events-none"></div>
-                                            <span class="text-[9px] uppercase tracking-[0.2em] text-zinc-500 font-bold">Stainless Steel • Birthday Edition</span>
-                                            <p class="font-serif italic font-bold text-base text-zinc-800 leading-snug">
-                                                “Happy Birthday Pooja 🎂😊<br>Every Moment Shines ✨<br>Best Wishes Always 🌟🎉”
-                                            </p>
-                                            <span class="text-[10px] font-semibold text-roseDeep tracking-wider">SISTER EDITION • 2026</span>
-                                        </div>
-                                    </div>
-
-                                </div>
-                            </div>
-
-                            <!-- Live Digital Time + Flip Caseback Toggle -->
-                            <div class="flex flex-wrap items-center justify-center gap-2">
-                                <span class="px-3.5 py-1.5 rounded-full bg-cream border border-cardBorder text-xs font-semibold text-charcoal shadow-2xs">
-                                    🕰️ <span id="digital-clock-readout">--:--:--</span>
-                                </span>
-                                <button 
-                                    type="button" 
-                                    onclick="toggleWatchFlip()" 
-                                    class="px-3.5 py-1.5 rounded-full bg-charcoal hover:bg-roseDeep text-white text-xs font-semibold shadow-2xs transition active:scale-95"
-                                >
-                                    🔄 Flip to Back Engraving
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- RIGHT / BOTTOM COLUMN: CUSTOMIZER PILLS & HEARTFELT GIFT MESSAGE -->
-                        <div class="lg:col-span-7 space-y-5">
-                            <div class="space-y-2">
-                                <span class="inline-block px-3 py-1 rounded-full bg-goldSoft text-charcoal text-[11px] font-bold uppercase tracking-wider">
-                                    ✨ Special Birthday Gift • 6 Dec 2026
-                                </span>
-                                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal leading-snug">
-                                    A Sparkling Wrist Watch For Pooja ⌚😊🎉
-                                </h3>
-                                <p class="text-sm sm:text-base text-mutedText leading-relaxed">
-                                    “Happy Birthday Pooja! 🎂😊 May every tick of this watch remind you of big smiles 😊, joyful adventures 🎉, and bright days ahead! ✨🌟”
-                                </p>
-                            </div>
-
-                            <!-- 3 Watch Color Finishes -->
-                            <div class="space-y-2.5">
-                                <p class="text-xs font-bold uppercase tracking-wider text-mutedText">Select Watch Finish 🎨:</p>
-                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                                    <button 
-                                        type="button" 
-                                        id="finish-rose" 
-                                        onclick="setWatchFinish('rose')" 
-                                        class="finish-pill px-3 py-2.5 rounded-2xl border-2 border-roseGold bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left shadow-2xs"
-                                    >
-                                        <span class="w-4 h-4 rounded-full bg-[#C86D7E] shrink-0 border border-white"></span>
-                                        <span>🌸 Rose Gold</span>
-                                    </button>
-                                    <button 
-                                        type="button" 
-                                        id="finish-gold" 
-                                        onclick="setWatchFinish('gold')" 
-                                        class="finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left"
-                                    >
-                                        <span class="w-4 h-4 rounded-full bg-[#D4AF37] shrink-0 border border-white"></span>
-                                        <span>✨ Classic Gold</span>
-                                    </button>
-                                    <button 
-                                        type="button" 
-                                        id="finish-silver" 
-                                        onclick="setWatchFinish('silver')" 
-                                        class="finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left"
-                                    >
-                                        <span class="w-4 h-4 rounded-full bg-[#4B5563] shrink-0 border border-white"></span>
-                                        <span>🌙 Midnight Silver</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <!-- Action Buttons -->
-                            <div class="pt-2 flex flex-col sm:flex-row items-center gap-2.5">
-                                <button 
-                                    type="button" 
-                                    onclick="copyGiftCardNote()" 
-                                    class="w-full sm:flex-1 py-3 px-5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95"
-                                >
-                                    Copy Gift Card Note 💌😊
-                                </button>
-                                <button 
-                                    type="button" 
-                                    onclick="rewrapGift()" 
-                                    class="w-full sm:w-auto py-3 px-4 rounded-full bg-cream hover:bg-white border border-cardBorder text-mutedText hover:text-charcoal text-xs font-semibold transition"
-                                >
-                                    Re-wrap Box 🎁
-                                </button>
-                            </div>
-                            <p id="page2-copy-feedback" class="text-xs font-semibold text-roseDeep min-h-[1rem] text-center sm:text-left"></p>
-                        </div>
-
-                    </div>
-
-                    <!-- Bottom Navigation Back to Page 1 -->
-                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
-                        <button 
-                            type="button" 
-                            onclick="switchPage(1)" 
-                            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-cream hover:bg-blushBg border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold transition"
-                        >
-                            ← Back to Sign Wish 🤟😊
-                        </button>
-                        <button 
-                            type="button" 
-                            onclick="launchConfetti()" 
-                            class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-goldSoft hover:bg-goldFoil/30 text-charcoal text-xs sm:text-sm font-semibold transition"
-                        >
-                            Celebrate Pooja’s Birthday 🎉🎂😊
-                        </button>
+            <div class="wishes-grid">
+                <div class="wish-card">
+                    <div class="wish-icon" style="background: var(--mint-100);">🐛</div>
+                    <div class="wish-text">
+                        <h4>Zero Bugs</h4>
+                        <p>Smooth Friday deploys!</p>
                     </div>
                 </div>
+                <div class="wish-card">
+                    <div class="wish-icon" style="background: var(--peach-100);">☕</div>
+                    <div class="wish-text">
+                        <h4>Peak Coffee</h4>
+                        <p>Always hot & strong.</p>
+                    </div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-icon" style="background: var(--sky-100);">🚀</div>
+                    <div class="wish-text">
+                        <h4>100% Uptime</h4>
+                        <p>Joy with low latency.</p>
+                    </div>
+                </div>
+                <div class="wish-card">
+                    <div class="wish-icon" style="background: var(--amber-100);">✨</div>
+                    <div class="wish-text">
+                        <h4>Clean Merges</h4>
+                        <p>Zero life conflicts.</p>
+                    </div>
+                </div>
+            </div>
 
+            <div class="quick-jumps">
+                <button class="jump-card jump-cake" onclick="goToStage('cake')">
+                    <div><strong>Cake Stage</strong><small>Blow candles & slice</small></div>
+                    <span style="font-size:22px;">🎂</span>
+                </button>
+                <button class="jump-card jump-dance" onclick="goToStage('dance')">
+                    <div><strong>Dance Zone</strong><small>4 dancers & DJ booth</small></div>
+                    <span style="font-size:22px;">🎧</span>
+                </button>
+                <button class="jump-card jump-wisdom" onclick="goToStage('wisdom')">
+                    <div><strong>Wisdom</strong><small>Learn & share</small></div>
+                    <span style="font-size:22px;">🌟</span>
+                </button>
             </div>
         </section>
 
+        <!-- ========================================= -->
+        <!-- SECTION 2: CAKE STAGE (ALL IN ONE SCREEN) -->
+        <!-- ========================================= -->
+        <section id="stage-cake" class="stage-section">
+            <div class="cake-card">
+                <div class="cake-header">
+                    <h2>🎂 Interactive Cake Stage</h2>
+                    <p id="cake-status-line">Make a wish, blow out the candles, and cut the cake to play ./song.mp3!</p>
+                </div>
+
+                <div class="cake-svg-wrap">
+                    <svg id="birthday-cake-svg" viewBox="0 0 400 390" preserveAspectRatio="xMidYMid meet">
+                        <circle cx="200" cy="180" r="145" fill="#FFF8EE" opacity="0.9"/>
+
+                        <!-- HEALTHY, BROAD-SHOULDERED, BEARDED BIRTHDAY BOY (NO GLASSES) -->
+                        <g id="birthday-boy" class="boy-upper-body">
+                            <path d="M115 210 C115 155, 145 135, 200 135 C255 135, 285 155, 285 210 Z" fill="#2CC092"/>
+                            <path d="M174 137 L200 162 L226 137 L218 131 L200 148 L182 131 Z" fill="#FFFFFF"/>
+                            <rect x="180" y="114" width="40" height="32" rx="14" fill="#F1C29B"/>
+                            <circle cx="156" cy="96" r="11" fill="#F1C29B"/>
+                            <circle cx="244" cy="96" r="11" fill="#F1C29B"/>
+                            <ellipse cx="200" cy="92" rx="44" ry="48" fill="#F6CCA6"/>
+                            <path d="M156 85 C154 48, 246 48, 244 85 C235 64, 165 64, 156 85 Z" fill="#3B2A20"/>
+                            <polygon points="172,56 200,4 228,56" fill="#FF7E5F"/>
+                            <path d="M180 42 L220 42" stroke="#FFD166" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M189 26 L211 26" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="200" cy="4" r="7" fill="#FFD166"/>
+                            <path d="M175 78 Q183 73 191 78" stroke="#3B2A20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <path d="M209 78 Q217 73 225 78" stroke="#3B2A20" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <circle cx="183" cy="88" r="4.5" fill="#2D1E15"/>
+                            <circle cx="184.5" cy="86.5" r="1.5" fill="#FFFFFF"/>
+                            <circle cx="217" cy="88" r="4.5" fill="#2D1E15"/>
+                            <circle cx="218.5" cy="86.5" r="1.5" fill="#FFFFFF"/>
+                            <path d="M197 92 Q200 102 204 97" stroke="#D9A077" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M156 96 C154 128, 174 148, 200 148 C226 148, 246 128, 244 96 C236 106, 224 114, 212 115 L188 115 C176 114, 164 106, 156 96 Z" fill="#3B2A20"/>
+                            <path d="M176 112 Q200 104 224 112 Q200 120 176 112 Z" fill="#2D1E15"/>
+                            <path id="boy-mouth-smile" d="M188 121 Q200 131 212 121" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <circle id="boy-mouth-blow" cx="200" cy="122" r="5" fill="#FFFFFF" opacity="0"/>
+                            <g id="air-puff-container"></g>
+
+                            <g id="knife-arm" class="knife-arm">
+                                <path d="M265 162 L292 192" stroke="#2CC092" stroke-width="22" stroke-linecap="round"/>
+                                <circle cx="294" cy="194" r="11" fill="#F6CCA6"/>
+                                <rect x="280" y="188" width="24" height="8" rx="4" fill="#5C4033" transform="rotate(-20 292 192)"/>
+                                <path d="M282 196 L232 212 L236 220 L285 202 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1"/>
+                            </g>
+                        </g>
+
+                        <!-- Two-Tier Birthday Cake -->
+                        <g transform="translate(0, 72)">
+                            <ellipse cx="200" cy="275" rx="150" ry="24" fill="#EFE1C6"/>
+                            <ellipse cx="200" cy="268" rx="145" ry="20" fill="#FFFDF8" stroke="#E2D1B3" stroke-width="2"/>
+                            <rect x="175" y="280" width="50" height="22" rx="6" fill="#E2D1B3"/>
+                            <ellipse cx="200" cy="304" rx="58" ry="10" fill="#D5C09D"/>
+
+                            <rect x="85" y="185" width="230" height="78" rx="18" fill="#FAD2C2"/>
+                            <rect x="85" y="220" width="230" height="14" fill="#FFF5EA" opacity="0.8"/>
+                            <path d="M85 198 Q105 220 125 198 Q145 225 165 198 Q185 218 205 198 Q225 226 245 198 Q265 218 285 198 Q300 212 315 198 L315 185 Q315 178 300 178 L100 178 Q85 178 85 185 Z" fill="#FFFFFF"/>
+
+                            <rect x="120" y="120" width="160" height="65" rx="14" fill="#FFE6B8"/>
+                            <path d="M120 135 Q138 156 156 135 Q176 158 196 135 Q216 154 236 135 Q258 156 280 135 L280 120 Q280 112 268 112 L132 112 Q120 112 120 120 Z" fill="#FFF6EC"/>
+
+                            <rect x="145" y="124" width="10" height="4" rx="2" fill="#FF7E5F" transform="rotate(20 145 124)"/>
+                            <rect x="180" y="120" width="10" height="4" rx="2" fill="#2CC092" transform="rotate(-15 180 120)"/>
+                            <rect x="225" y="126" width="10" height="4" rx="2" fill="#0EA5E9" transform="rotate(30 225 126)"/>
+                            <rect x="250" y="122" width="10" height="4" rx="2" fill="#F59E0B" transform="rotate(-25 250 122)"/>
+                            <rect x="125" y="190" width="12" height="4" rx="2" fill="#FF7E5F" transform="rotate(-12 125 190)"/>
+                            <rect x="200" y="194" width="12" height="4" rx="2" fill="#0EA5E9" transform="rotate(15 200 194)"/>
+                            <rect x="268" y="188" width="12" height="4" rx="2" fill="#2CC092" transform="rotate(-20 268 188)"/>
+
+                            <g id="candles-group">
+                                <rect x="152" y="72" width="12" height="42" rx="4" fill="#5AC8FA"/>
+                                <line x1="158" y1="67" x2="158" y2="73" stroke="#5A4638" stroke-width="2"/>
+                                <g class="candle-flame">
+                                    <ellipse class="flame" cx="158" cy="57" rx="6" ry="11" fill="#F59E0B"/>
+                                    <ellipse class="flame" cx="158" cy="60" rx="3.5" ry="6" fill="#FEF08A"/>
+                                </g>
+                                <rect x="194" y="64" width="12" height="50" rx="4" fill="#FF7E5F"/>
+                                <line x1="200" y1="59" x2="200" y2="65" stroke="#5A4638" stroke-width="2"/>
+                                <g class="candle-flame">
+                                    <ellipse class="flame" cx="200" cy="49" rx="6.5" ry="12" fill="#F59E0B"/>
+                                    <ellipse class="flame" cx="200" cy="52" rx="4" ry="6.5" fill="#FEF08A"/>
+                                </g>
+                                <rect x="236" y="72" width="12" height="42" rx="4" fill="#2CC092"/>
+                                <line x1="242" y1="67" x2="242" y2="73" stroke="#5A4638" stroke-width="2"/>
+                                <g class="candle-flame">
+                                    <ellipse class="flame" cx="242" cy="57" rx="6" ry="11" fill="#F59E0B"/>
+                                    <ellipse class="flame" cx="242" cy="60" rx="3.5" ry="6" fill="#FEF08A"/>
+                                </g>
+                            </g>
+
+                            <g id="smoke-container"></g>
+
+                            <g id="slice-badge" opacity="0" style="transition: opacity 0.5s ease 0.2s;">
+                                <polygon points="290,150 365,125 365,190 290,210" fill="#FFE6B8" stroke="#E5B975" stroke-width="2"/>
+                                <polygon points="290,150 330,115 365,125" fill="#FFF6EC" stroke="#E5B975" stroke-width="2"/>
+                                <text x="328" y="168" font-size="20" text-anchor="middle">🍓</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="cake-controls">
+                    <div class="cake-btn-row">
+                        <button class="btn-sky" onclick="blowOutCandles()">🌬️ Blow Candles</button>
+                        <button class="btn-peach" onclick="sliceTheCake()">🔪 Cut the Cake</button>
+                        <button class="btn-cream" onclick="resetCake()">↺ Replay</button>
+                    </div>
+                    <div class="cake-audio-bar">
+                        <div class="cake-audio-info">
+                            <span>🎵</span>
+                            <span id="cake-song-status">song.mp3 (auto-plays on cut)</span>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <button id="cake-play-toggle" class="mini-btn" onclick="toggleCakeSong()">▶️ Play</button>
+                            <button id="cake-mute-toggle" class="mini-btn" onclick="toggleCakeMute()">🔊 Mute</button>
+                        </div>
+                    </div>
+                    <audio id="cake-audio" src="./song.mp3" preload="auto"></audio>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- SECTION 3: DANCE ZONE (4 HUMAN DANCERS)   -->
+        <!-- ========================================= -->
+        <section id="stage-dance" class="stage-section">
+            <div id="party-stage" class="party-stage">
+                <div class="party-top-bar">
+                    <div class="mood-pill">🕺 Mood: <span id="crew-mood-text" style="color:var(--peach-500);">Ready to Dance</span></div>
+                    <button class="boost-btn" onclick="toggleBoostBeat()">⚡ Boost Beat: <span id="boost-status">OFF</span></button>
+                </div>
+
+                <div id="eq-container" class="eq-container eq-paused">
+                    <div class="eq-bar" style="background:#FF9E7D; animation-delay:0.1s;"></div>
+                    <div class="eq-bar" style="background:#FFD166; animation-delay:0.3s;"></div>
+                    <div class="eq-bar" style="background:#2CC092; animation-delay:0.2s;"></div>
+                    <div class="eq-bar" style="background:#0EA5E9; animation-delay:0.4s;"></div>
+                    <div class="eq-bar" style="background:#FF7E5F; animation-delay:0.15s;"></div>
+                    <div class="eq-bar" style="background:#FFD166; animation-delay:0.35s;"></div>
+                    <div class="eq-bar" style="background:#2CC092; animation-delay:0.25s;"></div>
+                </div>
+
+                <!-- 4 Full Human Body Animated SVG Dancers (Strictly NO Goggles/Glasses) -->
+                <div class="dancers-grid">
+                    <!-- 1. Kishor Sir (Healthy, Full Beard, Teal Kurta/Shirt, Golden Sash) -->
+                    <div class="dancer-slot">
+                        <svg class="dancer-svg" viewBox="0 0 110 175">
+                            <g class="body-bounce">
+                                <g class="leg-left">
+                                    <rect x="37" y="114" width="14" height="44" rx="7" fill="#334155"/>
+                                    <ellipse cx="42" cy="160" rx="10" ry="5" fill="#1E293B"/>
+                                </g>
+                                <g class="leg-right">
+                                    <rect x="59" y="114" width="14" height="44" rx="7" fill="#334155"/>
+                                    <ellipse cx="68" cy="160" rx="10" ry="5" fill="#1E293B"/>
+                                </g>
+                                <g class="arm-left">
+                                    <rect x="16" y="64" width="14" height="38" rx="7" fill="#2CC092"/>
+                                    <circle cx="23" cy="104" r="6" fill="#F1C29B"/>
+                                </g>
+                                <g class="arm-right">
+                                    <rect x="80" y="64" width="14" height="38" rx="7" fill="#2CC092"/>
+                                    <circle cx="87" cy="104" r="6" fill="#F1C29B"/>
+                                </g>
+                                <rect x="28" y="60" width="54" height="58" rx="16" fill="#2CC092"/>
+                                <path d="M32 64 L78 106 L70 114 L28 74 Z" fill="#FFD166" opacity="0.85"/>
+                                <g class="head-group">
+                                    <rect x="49" y="50" width="12" height="12" rx="4" fill="#F1C29B"/>
+                                    <circle cx="55" cy="34" r="20" fill="#F6CCA6"/>
+                                    <path d="M35 30 C35 12, 75 12, 75 30 C69 20, 41 20, 35 30 Z" fill="#3B2A20"/>
+                                    <!-- Clean natural eyebrows & eyes -->
+                                    <path d="M43 27 Q47 24 51 27" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M59 27 Q63 24 67 27" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="47" cy="32" r="2.3" fill="#2D1E15"/>
+                                    <circle cx="63" cy="32" r="2.3" fill="#2D1E15"/>
+                                    <!-- Full neat beard -->
+                                    <path d="M36 37 C36 52, 46 58, 55 58 C64 58, 74 52, 74 37 C68 42, 62 45, 55 45 C48 45, 42 42, 36 37 Z" fill="#3B2A20"/>
+                                    <path d="M49 44 Q55 49 61 44" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <span class="dancer-name-tag">Kishor Sir</span>
+                    </div>
+
+                    <!-- 2. Sandeep (Sky-Blue Shirt, NO Glasses) -->
+                    <div class="dancer-slot dancer-delay-1">
+                        <svg class="dancer-svg" viewBox="0 0 110 175">
+                            <g class="body-bounce">
+                                <g class="leg-left">
+                                    <rect x="38" y="116" width="13" height="42" rx="6" fill="#475569"/>
+                                    <ellipse cx="43" cy="160" rx="9" ry="5" fill="#1E293B"/>
+                                </g>
+                                <g class="leg-right">
+                                    <rect x="59" y="116" width="13" height="42" rx="6" fill="#475569"/>
+                                    <ellipse cx="67" cy="160" rx="9" ry="5" fill="#1E293B"/>
+                                </g>
+                                <g class="arm-left">
+                                    <rect x="17" y="64" width="13" height="36" rx="6" fill="#0EA5E9"/>
+                                    <circle cx="23" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <g class="arm-right">
+                                    <rect x="80" y="64" width="13" height="36" rx="6" fill="#0EA5E9"/>
+                                    <circle cx="87" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <rect x="30" y="61" width="50" height="57" rx="15" fill="#0EA5E9"/>
+                                <g class="head-group">
+                                    <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
+                                    <circle cx="55" cy="35" r="19" fill="#F6CCA6"/>
+                                    <path d="M36 31 C36 14, 74 14, 74 31 C68 22, 42 22, 36 31 Z" fill="#2D1E15"/>
+                                    <!-- Clean natural eyebrows & friendly eyes (NO glasses) -->
+                                    <path d="M43 28 Q47 25 51 28" stroke="#2D1E15" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M59 28 Q63 25 67 28" stroke="#2D1E15" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="47" cy="34" r="2.4" fill="#2D1E15"/>
+                                    <circle cx="47.8" cy="33.2" r="0.8" fill="#FFFFFF"/>
+                                    <circle cx="63" cy="34" r="2.4" fill="#2D1E15"/>
+                                    <circle cx="63.8" cy="33.2" r="0.8" fill="#FFFFFF"/>
+                                    <path d="M48 44 Q55 50 62 44" stroke="#8C583A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <span class="dancer-name-tag">Sandeep</span>
+                    </div>
+
+                    <!-- 3. Ankush (Trendy Coral Jacket over White Tee, NO Glasses) -->
+                    <div class="dancer-slot dancer-delay-2">
+                        <svg class="dancer-svg" viewBox="0 0 110 175">
+                            <g class="body-bounce">
+                                <g class="leg-left">
+                                    <rect x="40" y="116" width="12" height="42" rx="6" fill="#1E293B"/>
+                                    <ellipse cx="44" cy="160" rx="9" ry="5" fill="#FF7E5F"/>
+                                </g>
+                                <g class="leg-right">
+                                    <rect x="58" y="116" width="12" height="42" rx="6" fill="#1E293B"/>
+                                    <ellipse cx="66" cy="160" rx="9" ry="5" fill="#FF7E5F"/>
+                                </g>
+                                <g class="arm-left">
+                                    <rect x="20" y="64" width="12" height="36" rx="6" fill="#FF7E5F"/>
+                                    <circle cx="26" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <g class="arm-right">
+                                    <rect x="78" y="64" width="12" height="36" rx="6" fill="#FF7E5F"/>
+                                    <circle cx="84" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <rect x="33" y="61" width="44" height="57" rx="14" fill="#FF7E5F"/>
+                                <rect x="46" y="61" width="18" height="57" fill="#FFFFFF"/>
+                                <g class="head-group">
+                                    <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
+                                    <circle cx="55" cy="35" r="18.5" fill="#F6CCA6"/>
+                                    <path d="M36 32 C38 12, 72 10, 74 32 C68 20, 44 20, 36 32 Z" fill="#1E293B"/>
+                                    <!-- Clean natural eyebrows & friendly eyes -->
+                                    <path d="M44 29 Q48 26 52 29" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M58 29 Q62 26 66 29" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="48" cy="35" r="2.3" fill="#2D1E15"/>
+                                    <circle cx="48.7" cy="34.3" r="0.8" fill="#FFFFFF"/>
+                                    <circle cx="62" cy="35" r="2.3" fill="#2D1E15"/>
+                                    <circle cx="62.7" cy="34.3" r="0.8" fill="#FFFFFF"/>
+                                    <path d="M48 44 Q55 50 62 44" stroke="#8C583A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <span class="dancer-name-tag">Ankush</span>
+                    </div>
+
+                    <!-- 4. Sunil (Amber Party Hoodie, NO Glasses) -->
+                    <div class="dancer-slot dancer-delay-3">
+                        <svg class="dancer-svg" viewBox="0 0 110 175">
+                            <g class="body-bounce">
+                                <g class="leg-left">
+                                    <rect x="39" y="116" width="13" height="42" rx="6" fill="#334155"/>
+                                    <ellipse cx="44" cy="160" rx="9" ry="5" fill="#0F172A"/>
+                                </g>
+                                <g class="leg-right">
+                                    <rect x="58" y="116" width="13" height="42" rx="6" fill="#334155"/>
+                                    <ellipse cx="66" cy="160" rx="9" ry="5" fill="#0F172A"/>
+                                </g>
+                                <g class="arm-left">
+                                    <rect x="19" y="64" width="13" height="36" rx="6" fill="#F59E0B"/>
+                                    <circle cx="25" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <g class="arm-right">
+                                    <rect x="78" y="64" width="13" height="36" rx="6" fill="#F59E0B"/>
+                                    <circle cx="85" cy="102" r="5.5" fill="#F1C29B"/>
+                                </g>
+                                <rect x="32" y="61" width="46" height="57" rx="15" fill="#F59E0B"/>
+                                <path d="M44 61 Q55 74 66 61" fill="none" stroke="#FEF3C7" stroke-width="3"/>
+                                <g class="head-group">
+                                    <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
+                                    <circle cx="55" cy="35" r="19" fill="#F6CCA6"/>
+                                    <path d="M36 30 C37 13, 73 13, 74 30 C67 22, 43 22, 36 30 Z" fill="#3B2A20"/>
+                                    <!-- Clean natural eyebrows & friendly eyes -->
+                                    <path d="M43 28 Q47 25 51 28" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <path d="M59 28 Q63 25 67 28" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                    <circle cx="47" cy="34" r="2.3" fill="#2D1E15"/>
+                                    <circle cx="47.8" cy="33.2" r="0.8" fill="#FFFFFF"/>
+                                    <circle cx="63" cy="34" r="2.3" fill="#2D1E15"/>
+                                    <circle cx="63.8" cy="33.2" r="0.8" fill="#FFFFFF"/>
+                                    <path d="M48 44 Q55 50 62 44" stroke="#8C583A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+                                </g>
+                            </g>
+                        </svg>
+                        <span class="dancer-name-tag">Sunil</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Party DJ Booth -->
+            <div class="dj-booth">
+                <div class="dj-top-row">
+                    <h3>🎵 Party DJ Booth</h3>
+                    <div class="dj-pickers">
+                        <label class="file-pill file-pill-peach">
+                            🎧 Files
+                            <input type="file" accept="audio/*" multiple hidden onchange="handleFileSelection(this.files)">
+                        </label>
+                        <label class="file-pill file-pill-cream">
+                            📁 Folder
+                            <input type="file" accept="audio/*" webkitdirectory directory multiple hidden onchange="handleFileSelection(this.files)">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="dj-dropdown-row">
+                    <select id="song-dropdown" class="song-select" onchange="selectTrackFromDropdown(this.value)" aria-label="Select song"></select>
+                    <div class="song-add-group">
+                        <input type="text" id="party-song-filename" class="song-add-input" placeholder="Add e.g. party.mp3">
+                        <button class="btn-add-mint" onclick="addGithubSongToDropdown()">+ Add</button>
+                    </div>
+                </div>
+
+                <div class="dj-player-bar">
+                    <div class="dj-player-top">
+                        <p id="now-playing-title" class="now-playing">song.mp3 (GitHub Default) • Ready</p>
+                        <div class="transport-btns">
+                            <button class="t-btn" onclick="prevTrack()" title="Previous">⏮</button>
+                            <button id="dj-play-pause-btn" class="t-btn t-btn-play" onclick="togglePartyPlayPause()" title="Play/Pause">▶</button>
+                            <button class="t-btn" onclick="nextTrack()" title="Next">⏭</button>
+                        </div>
+                    </div>
+                    <audio id="party-audio" controls></audio>
+                    <p id="github-song-note" class="dj-note">Pick a folder or add MP3 filenames from the same GitHub folder as index.html.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================= -->
+        <!-- SECTION 4: WISDOM TAB                     -->
+        <!-- ========================================= -->
+        <section id="stage-wisdom" class="stage-section">
+            <div class="wisdom-hero">
+                <div style="font-size:44px;">💡</div>
+                <blockquote class="wisdom-quote">
+                    “Keep learning — not only for yourself, spread your knowledge to everyone who actually needs it.”
+                </blockquote>
+                <span class="wisdom-pill">✨ Birthday Wisdom for <span class="wisdom-name-display">Developer</span></span>
+            </div>
+
+            <div class="wisdom-grid">
+                <div class="wisdom-card">
+                    <span style="font-size:24px;">📚</span>
+                    <div>
+                        <h3>Stay Curious</h3>
+                        <p>Enjoy the lifelong journey of learning and mastering your craft.</p>
+                    </div>
+                </div>
+                <div class="wisdom-card">
+                    <span style="font-size:24px;">🤝</span>
+                    <div>
+                        <h3>Lift Others Up</h3>
+                        <p>One kind tip or code review can unlock someone’s breakthrough.</p>
+                    </div>
+                </div>
+                <div class="wisdom-card">
+                    <span style="font-size:24px;">🌱</span>
+                    <div>
+                        <h3>Share Freely</h3>
+                        <p>Knowledge is the one treasure that grows when shared with others.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wisdom-footer">
+                <p id="wisdom-song-label">Ready to celebrate? Jump to Dance Zone and start the music!</p>
+                <button class="btn-primary" onclick="goToStage('dance')" style="white-space:nowrap;">🎧 Go to Dance Zone</button>
+            </div>
+        </section>
     </main>
 
-    <!-- PRESENT BIRTHDAY CARD MODAL -->
-    <div id="present-card-modal" class="fixed inset-0 z-50 hidden bg-charcoal/45 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="present-modal-title">
-        <div class="glass-card max-w-lg w-full rounded-[2rem] border border-cardBorder p-6 sm:p-8 space-y-5 text-center page-transition shadow-2xl">
-            <span class="inline-block px-3.5 py-1 rounded-full bg-goldSoft text-charcoal text-xs font-bold uppercase tracking-wider">
-                🎂 Sign Language Birthday Card 😊✨
-            </span>
-            <h3 id="present-modal-title" class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
-                Happy Birthday Pooja! 🎉👯‍♀️
-            </h3>
-            <p class="text-xs font-bold uppercase tracking-wider text-roseDeep">
-                🤟 H-A-P-P-Y • B-I-R-T-H-D-A-Y • P-O-O-J-A 😊
-            </p>
-            <p id="present-modal-message" class="text-sm sm:text-base text-charcoal bg-blushBg/80 rounded-2xl border border-cardBorder p-4 leading-relaxed"></p>
-            <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-                <button type="button" onclick="switchPage(2); closePresentCardModal();" class="px-5 py-2.5 rounded-full bg-roseGold hover:bg-roseDeep text-white text-xs sm:text-sm font-semibold transition">
-                    Open Watch Gift ⌚🎁
-                </button>
-                <button type="button" onclick="closePresentCardModal()" class="px-5 py-2.5 rounded-full bg-cream hover:bg-white border border-cardBorder text-charcoal text-xs sm:text-sm font-semibold transition">
-                    Close 😊
-                </button>
-            </div>
-        </div>
-    </div>
-
     <script>
-        // =========================================================================
-        // 1. STATE & FULL PHRASE DATA CONFIGURATION ("HAPPY BIRTHDAY POOJA")
-        // =========================================================================
-        const PHRASE_WORDS = ['HAPPY', 'BIRTHDAY', 'POOJA'];
-        // Build flat sequence of all 17 letters with word context
-        const PHRASE_STEPS = [];
-        PHRASE_WORDS.forEach((word) => {
-            word.split('').forEach((char) => {
-                PHRASE_STEPS.push({ letter: char, word });
-            });
-        });
+        /* =========================================================
+           1. YEAR, NAME & STRICT TAB NAVIGATION
+           ========================================================= */
+        document.getElementById('version-year').textContent = new Date().getFullYear();
 
-        let signMode = 'ASL'; // 'ASL' or 'ISL'
-        let letterIndex = 0;
-        let isAutoPlaying = true;
-        let autoSpellTimer = null;
-        let isWatchFlipped = false;
-
-        // Speed presets in milliseconds per letter
-        const SPEED_LEVELS = [
-            { label: '1.0x', ms: 1250 },
-            { label: '1.5x', ms: 850 },
-            { label: '0.7x', ms: 1850 }
-        ];
-        let speedIdx = 0;
-
-        // Clear, plain-English + emoji step instructions for every letter in HAPPY BIRTHDAY POOJA
-        const SIGN_INSTRUCTIONS = {
-            ASL: {
-                H: "H — Extend index & middle fingers together horizontally 😊",
-                A: "A — Rest fingers gently closed with thumb upright beside 😊",
-                P: "P — Point index & middle fingers down with thumb between 🎂😊",
-                Y: "Y — Extend thumb & pinky out in a cheerful 'Y' shape 🎉😊",
-                B: "B — Hold four fingers straight together with thumb across palm ✨😊",
-                I: "I — Raise pinky finger upright with other fingers folded 🌟😊",
-                R: "R — Cross middle finger gently over index finger 👯‍♀️😊",
-                T: "T — Tuck thumb between index and middle fingers 🎁😊",
-                D: "D — Touch thumb to middle/ring/pinky with index pointing up 🎂✨",
-                O: "O — Curve all fingers smoothly to meet your thumb in an 'O' 😊🌟",
-                J: "J — Extend pinky finger and trace a cheerful 'J' curve 🎉😊"
-            },
-            ISL: {
-                H: "H — Hold left index & middle up; touch gently with right hand 😊",
-                A: "A — Touch right index fingertip to upright left thumb tip 😊",
-                P: "P — Touch right thumb & index to left upright index tip 🎂😊",
-                Y: "Y — Extend thumb & pinky cleanly in a happy 'Y' sign 🎉😊",
-                B: "B — Keep flat fingers together with thumb tucked neatly ✨😊",
-                I: "I — Raise pinky finger upright with fingers folded 🌟😊",
-                R: "R — Cross middle finger over index finger clearly 👯‍♀️😊",
-                T: "T — Tuck thumb between index and middle fingers 🎁😊",
-                D: "D — Bring thumb to curved fingers with index upright 🎂✨",
-                O: "O — Touch right index fingertip to left ring fingertip 😊🌟",
-                J: "J — Trace down left middle finger & curve toward thumb 🎉😊"
-            }
-        };
-
-        // Cheerful Smiley Wish Presets (Strictly no "I love you")
-        const WISH_PRESETS = {
-            cheerful: "Happy Birthday Pooja! 🎂🥳😊 May your day shine with big smiles 😊, joyful moments 🎉, and bright dreams ✨👯‍♀️🌟",
-            birthday: "Wishing the happiest birthday to our amazing sister Pooja! 🎂🎉😊 Have the best celebration filled with laughter, cake, and smiles! 🥳🎁✨",
-            wishes: "Best birthday wishes to Pooja! 🌟🎉😊 May every day ahead bring fresh happiness, great health, and endless smiles! 👯‍♀️🎂✨"
-        };
-
-        // =========================================================================
-        // 2. CLEAN, ANATOMICALLY CLEAR VECTOR HAND ILLUSTRATIONS (H-Y, B-D, P-J)
-        // =========================================================================
-        function getCleanHandSVG(letter, mode) {
-            const skinFill = "#F7CBB4";
-            const skinShade = "#EAB398";
-            const strokeCol = "#5C3A33";
-            const accentCol = "#C86D7E";
-
-            if (mode === 'ASL') {
-                switch (letter) {
-                    case 'H':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="34" y="82" width="44" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="72" y="76" width="54" height="54" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="118" y="81" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="118" y="99" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="82" y="114" width="34" height="16" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                        </svg>`;
-                    case 'A':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="80" width="66" height="60" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="70" y="72" width="15" height="34" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="86" y="70" width="15" height="36" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="102" y="71" width="15" height="35" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="118" y="74" width="14" height="32" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="52" y="64" width="16" height="52" rx="8" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                        </svg>`;
-                    case 'P':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <path d="M52 38 L92 38 L98 76 L48 76 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2" stroke-linejoin="round"/>
-                            <rect x="44" y="70" width="66" height="44" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="96" y="76" width="56" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="86" y="102" width="14" height="54" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M76 92 L106 105 C111 107, 108 115, 102 114 L72 103 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="50" y="100" width="15" height="22" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="66" y="102" width="15" height="22" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                        </svg>`;
-                    case 'Y':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="84" width="64" height="56" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M72 96 L40 62 C36 58, 43 51, 48 56 L82 88 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="120" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="74" y="78" width="14" height="26" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="89" y="76" width="14" height="28" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="104" y="78" width="14" height="26" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                        </svg>`;
-                    case 'B':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="138" width="48" height="42" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="96" width="64" height="46" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="70" y="34" width="13" height="66" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="85" y="30" width="13" height="70" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="100" y="32" width="13" height="68" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="115" y="38" width="13" height="62" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="74" y="104" width="38" height="13" rx="6.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                        </svg>`;
-                    case 'I':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="66" y="84" width="68" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="118" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="85" y="74" width="16" height="30" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="102" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="62" y="98" width="42" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                        </svg>`;
-                    case 'R':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="92" width="64" height="48" rx="18" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="84" y="36" width="13" height="62" rx="6.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M97 38 L108 66 L96 70 L86 42 Z" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="70" y="84" width="15" height="24" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="106" y="84" width="15" height="24" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                        </svg>`;
-                    case 'T':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="82" width="66" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="70" y="74" width="15" height="32" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="86" y="72" width="15" height="34" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="102" y="74" width="15" height="32" rx="7.5" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="118" y="76" width="14" height="30" rx="7" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <path d="M84 94 L94 74 C96 70, 102 73, 100 78 L92 98 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                        </svg>`;
-                    case 'D':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="90" width="64" height="50" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="74" y="34" width="14" height="62" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M90 88 C98 76, 118 76, 122 90 C125 100, 106 106, 92 100" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                        </svg>`;
-                    case 'O':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="74" y="138" width="46" height="42" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M68 142 C56 112, 64 58, 102 54 C132 52, 144 74, 136 92 C128 106, 106 100, 102 88" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
-                            <path d="M74 136 C94 138, 130 128, 135 104 C137 94, 126 90, 120 98 C114 108, 96 112, 84 110" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2" stroke-linecap="round"/>
-                            <ellipse cx="113" cy="94" rx="11" ry="14" fill="#FFFDF9" stroke="${accentCol}" stroke-width="2.2" stroke-dasharray="3 2"/>
-                        </svg>`;
-                    case 'J':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="134" width="48" height="46" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="66" y="84" width="68" height="58" rx="22" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="118" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="85" y="74" width="16" height="30" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="102" y="76" width="16" height="28" rx="8" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="62" y="98" width="42" height="14" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M144 48 C154 78, 146 114, 114 116" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M121 109 L112 116 L121 123" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>`;
-                }
-            } else {
-                // ISL (Two-Handed Indian Sign Language) Diagrams
-                switch (letter) {
-                    case 'H':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="112" y1="84" x2="78" y2="62" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <line x1="112" y1="84" x2="78" y2="62" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <circle cx="77" cy="61" r="7" fill="${accentCol}" opacity="0.85"/>
-                        </svg>`;
-                    case 'A':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M86 106 L104 74 C107 69, 114 73, 111 79 L92 118" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="120" y="84" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M122 90 L108 75" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M122 90 L108 75" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <circle cx="107" cy="74" r="7.5" fill="${accentCol}" opacity="0.85"/>
-                        </svg>`;
-                    case 'P':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="56" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="112" y="72" width="46" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M116 78 C98 62, 82 54, 82 48" fill="none" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M116 78 C98 62, 82 54, 82 48" fill="none" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <circle cx="82" cy="54" r="7" fill="${accentCol}" opacity="0.8"/>
-                        </svg>`;
-                    case 'Y':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="76" y="136" width="48" height="44" rx="12" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="68" y="84" width="64" height="56" rx="20" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M72 96 L40 62 C36 58, 43 51, 48 56 L82 88 Z" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="120" y="34" width="14" height="56" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                        </svg>`;
-                    case 'B':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="48" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="61" y="46" width="11" height="54" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="74" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="116" y="78" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="118" y1="86" x2="72" y2="68" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="118" y1="86" x2="72" y2="68" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
-                        </svg>`;
-                    case 'I':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="76" y="50" width="11" height="52" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="116" y="78" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="118" y1="86" x2="84" y2="64" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="118" y1="86" x2="84" y2="64" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
-                            <circle cx="82" cy="63" r="7" fill="${accentCol}" opacity="0.85"/>
-                        </svg>`;
-                    case 'R':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="112" y1="84" x2="78" y2="68" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="112" y1="84" x2="78" y2="68" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
-                        </svg>`;
-                    case 'T':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M84 106 L102 74 C105 69, 112 73, 109 79 L90 118" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="118" y="80" width="44" height="52" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="120" y1="88" x2="104" y2="82" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="120" y1="88" x2="104" y2="82" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
-                        </svg>`;
-                    case 'D':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="52" y="96" width="38" height="68" rx="14" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="64" y="42" width="14" height="60" rx="7" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="110" y="74" width="46" height="50" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <line x1="112" y1="84" x2="78" y2="54" stroke="${strokeCol}" stroke-width="10" stroke-linecap="round"/>
-                            <line x1="112" y1="84" x2="78" y2="54" stroke="${skinFill}" stroke-width="6" stroke-linecap="round"/>
-                        </svg>`;
-                    case 'O':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="44" y="96" width="46" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="46" y="54" width="10" height="46" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="57" y="48" width="10" height="52" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="68" y="50" width="10" height="50" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="79" y="58" width="10" height="42" rx="5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="116" y="76" width="44" height="54" rx="16" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M120 82 L86 58" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M120 82 L86 58" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <circle cx="84" cy="56" r="7.5" fill="${accentCol}" opacity="0.85"/>
-                        </svg>`;
-                    case 'J':
-                        return `
-                        <svg viewBox="0 0 200 200" class="w-full h-full page-transition">
-                            <rect x="48" y="96" width="48" height="64" rx="15" fill="${skinShade}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="50" y="52" width="11" height="48" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="62" y="46" width="11" height="54" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <rect x="74" y="50" width="11" height="50" rx="5.5" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2"/>
-                            <path d="M96 112 L114 94 C118 90, 123 95, 119 100 L98 122" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <rect x="122" y="64" width="40" height="48" rx="15" fill="${skinFill}" stroke="${strokeCol}" stroke-width="2.2"/>
-                            <path d="M124 72 L74 62" stroke="${strokeCol}" stroke-width="11" stroke-linecap="round"/>
-                            <path d="M124 72 L74 62" stroke="${skinFill}" stroke-width="6.5" stroke-linecap="round"/>
-                            <path d="M68 62 L68 106 Q 68 124 98 110" fill="none" stroke="${accentCol}" stroke-width="3" stroke-linecap="round"/>
-                            <path d="M92 106 L100 109 L95 116" fill="none" stroke="${accentCol}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>`;
-                }
-            }
-        }
-
-        // =========================================================================
-        // 3. SIGN LANGUAGE INTERACTION LOGIC FOR "HAPPY BIRTHDAY POOJA" (PAGE 1)
-        // =========================================================================
-        function buildPhraseStrip() {
-            const stripEl = document.getElementById('phrase-letter-strip');
-            stripEl.innerHTML = '';
-
-            let globalIdx = 0;
-            PHRASE_WORDS.forEach((word) => {
-                const wordGroup = document.createElement('div');
-                wordGroup.className = 'flex flex-col items-center gap-1.5';
-
-                const tilesRow = document.createElement('div');
-                tilesRow.className = 'flex items-center gap-1 sm:gap-1.5';
-
-                word.split('').forEach((char) => {
-                    const idx = globalIdx++;
-                    const btn = document.createElement('button');
-                    btn.type = 'button';
-                    btn.id = `phrase-pill-${idx}`;
-                    btn.textContent = char;
-                    btn.onclick = () => selectLetterIndex(idx);
-                    btn.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-blushBg text-charcoal border border-cardBorder hover:border-roseGold';
-                    tilesRow.appendChild(btn);
-                });
-
-                const label = document.createElement('span');
-                label.className = 'text-[10px] font-bold tracking-widest uppercase text-mutedText';
-                label.textContent = word;
-
-                wordGroup.appendChild(tilesRow);
-                wordGroup.appendChild(label);
-                stripEl.appendChild(wordGroup);
-            });
-        }
-
-        function renderSignLetter(idx) {
-            letterIndex = idx;
-            const step = PHRASE_STEPS[idx];
-            const currentLetter = step.letter;
-
-            document.getElementById('sign-svg-container').innerHTML = getCleanHandSVG(currentLetter, signMode);
-            document.getElementById('active-letter-badge').textContent = currentLetter;
-            document.getElementById('active-word-label').textContent = step.word;
-            document.getElementById('letter-step-num').textContent = idx + 1;
-            document.getElementById('letter-total-num').textContent = PHRASE_STEPS.length;
-            document.getElementById('active-letter-word').textContent = currentLetter;
-            document.getElementById('sign-step-instruction').textContent = SIGN_INSTRUCTIONS[signMode][currentLetter];
-
-            document.querySelectorAll('.phrase-letter-pill').forEach((pill, i) => {
-                if (i === idx) {
-                    pill.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-roseGold text-white scale-110 shadow-sm';
+        function goToStage(stage) {
+            const stages = ['welcome', 'cake', 'dance', 'wisdom'];
+            stages.forEach(s => {
+                const section = document.getElementById('stage-' + s);
+                const btn = document.getElementById('nav-' + s);
+                if (s === stage) {
+                    section.classList.add('stage-active');
+                    btn.classList.add('active');
                 } else {
-                    pill.className = 'phrase-letter-pill w-8 h-9 sm:w-10 sm:h-11 rounded-xl font-serif text-base sm:text-lg font-bold transition-all duration-150 bg-blushBg text-charcoal border border-cardBorder hover:border-roseGold';
+                    section.classList.remove('stage-active');
+                    btn.classList.remove('active');
                 }
             });
         }
 
-        function setSignMode(mode) {
-            signMode = mode;
-            const stageAsl = document.getElementById('mode-asl');
-            const stageIsl = document.getElementById('mode-isl');
-            const headAsl = document.getElementById('header-mode-asl');
-            const headIsl = document.getElementById('header-mode-isl');
-
-            if (mode === 'ASL') {
-                stageAsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white';
-                stageIsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal';
-                headAsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white';
-                headIsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal';
-            } else {
-                stageIsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-charcoal text-white';
-                stageAsl.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold transition text-mutedText hover:text-charcoal';
-                headIsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition bg-charcoal text-white';
-                headAsl.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold transition text-mutedText hover:text-charcoal';
-            }
-            renderSignLetter(letterIndex);
-        }
-
-        function startPhraseLoop(startFromBeginning = false) {
-            stopPhraseLoop();
-            if (startFromBeginning) {
-                renderSignLetter(0);
-            }
-            isAutoPlaying = true;
-            document.getElementById('play-pause-icon').textContent = '⏸️';
-            document.getElementById('play-pause-label').textContent = 'Pause';
-
-            autoSpellTimer = setInterval(() => {
-                const nextIdx = (letterIndex + 1) % PHRASE_STEPS.length;
-                renderSignLetter(nextIdx);
-            }, SPEED_LEVELS[speedIdx].ms);
-        }
-
-        function stopPhraseLoop() {
-            isAutoPlaying = false;
-            if (autoSpellTimer) {
-                clearInterval(autoSpellTimer);
-                autoSpellTimer = null;
-            }
-            document.getElementById('play-pause-icon').textContent = '▶️';
-            document.getElementById('play-pause-label').textContent = 'Play';
-        }
-
-        function togglePlayPause() {
-            if (isAutoPlaying) {
-                stopPhraseLoop();
-            } else {
-                startPhraseLoop(false);
-            }
-        }
-
-        function autoSpellFullPhrase() {
-            startPhraseLoop(true);
-            showTemporaryStatus('page1-copy-feedback', 'Auto-spelling “HAPPY BIRTHDAY POOJA” in Sign Language! 🤟😊🎉');
-        }
-
-        function replayPhrase() {
-            startPhraseLoop(true);
-        }
-
-        function cycleSignSpeed() {
-            speedIdx = (speedIdx + 1) % SPEED_LEVELS.length;
-            document.getElementById('speed-label').textContent = SPEED_LEVELS[speedIdx].label;
-            if (isAutoPlaying) {
-                startPhraseLoop(false);
-            }
-        }
-
-        function selectLetterIndex(idx) {
-            stopPhraseLoop();
-            renderSignLetter(idx);
-        }
-
-        function setWishPreset(key) {
-            if (WISH_PRESETS[key]) {
-                document.getElementById('wish-note-textarea').value = WISH_PRESETS[key];
-                showTemporaryStatus('page1-copy-feedback', 'Smiley birthday note updated! 😊🎉✨');
-            }
-        }
-
-        function openPresentCardModal() {
-            const note = document.getElementById('wish-note-textarea').value.trim();
-            document.getElementById('present-modal-message').textContent = note;
-            document.getElementById('present-card-modal').classList.remove('hidden');
-            launchConfetti();
-        }
-
-        function closePresentCardModal() {
-            document.getElementById('present-card-modal').classList.add('hidden');
-        }
-
-        function copyPage1Wish() {
-            const note = document.getElementById('wish-note-textarea').value.trim();
-            const message = `🎂🎉 Happy Birthday Pooja! 😊✨\n\nSign Language Phrase (${signMode}): HAPPY BIRTHDAY POOJA 🤟😊\n\n"${note}"\n\nBest wishes & big smiles! 🌟👯‍♀️`;
-            copyTextFallback(message, 'page1-copy-feedback', 'Copied birthday wish for Pooja! 😊🎉✨');
-        }
-
-        // =========================================================================
-        // 4. TWO-PAGE NAVIGATION & WATCH GIFT INTERACTIONS (PAGE 2)
-        // =========================================================================
-        function switchPage(pageNum) {
-            const p1 = document.getElementById('page-1');
-            const p2 = document.getElementById('page-2');
-            const tab1 = document.getElementById('tab-btn-1');
-            const tab2 = document.getElementById('tab-btn-2');
-
-            if (pageNum === 1) {
-                p1.classList.remove('hidden');
-                p2.classList.add('hidden');
-                tab1.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap';
-                tab2.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap';
-            } else {
-                p1.classList.add('hidden');
-                p2.classList.remove('hidden');
-                tab2.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 bg-roseGold text-white shadow-xs whitespace-nowrap';
-                tab1.className = 'px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 text-mutedText hover:text-charcoal whitespace-nowrap';
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function unwrapGift() {
-            document.getElementById('gift-box-stage').classList.add('hidden');
-            const watchStage = document.getElementById('watch-reveal-stage');
-            watchStage.classList.remove('hidden');
-            watchStage.classList.add('page-transition');
-            launchConfetti();
-        }
-
-        function rewrapGift() {
-            isWatchFlipped = false;
-            document.getElementById('watch-flip-card').classList.remove('is-flipped');
-            document.getElementById('watch-reveal-stage').classList.add('hidden');
-            const giftStage = document.getElementById('gift-box-stage');
-            giftStage.classList.remove('hidden');
-            giftStage.classList.add('page-transition');
-        }
-
-        function toggleWatchFlip() {
-            isWatchFlipped = !isWatchFlipped;
-            const flipCard = document.getElementById('watch-flip-card');
-            if (isWatchFlipped) {
-                flipCard.classList.add('is-flipped');
-            } else {
-                flipCard.classList.remove('is-flipped');
-            }
-        }
-
-        function setWatchFinish(finishKey) {
-            const finishes = {
-                rose: {
-                    bezel: ['#F5CFC7', '#C86D7E', '#8F4352'],
-                    strap: ['#DF9EA9', '#F2C2CB', '#D18B97'],
-                    dial: ['#FFFFFF', '#FFF6F8', '#F5E1E5'],
-                    brand: '#A94F61'
-                },
-                gold: {
-                    bezel: ['#F9E79F', '#D4AF37', '#9A7D0A'],
-                    strap: ['#F2E6D0', '#FFFDF7', '#E5D3B3'],
-                    dial: ['#FFFFFF', '#FFFDF5', '#F7EED7'],
-                    brand: '#9A7D0A'
-                },
-                silver: {
-                    bezel: ['#F3F4F6', '#9CA3AF', '#374151'],
-                    strap: ['#CBD5E1', '#E2E8F0', '#94A3B8'],
-                    dial: ['#FFFFFF', '#F8FAFC', '#E2E8F0'],
-                    brand: '#374151'
-                }
-            };
-
-            const selected = finishes[finishKey] || finishes.rose;
-
-            const bezelStops = document.getElementById('bezelGrad').querySelectorAll('stop');
-            selected.bezel.forEach((col, i) => bezelStops[i].setAttribute('stop-color', col));
-
-            const strapStops = document.getElementById('strapGrad').querySelectorAll('stop');
-            selected.strap.forEach((col, i) => strapStops[i].setAttribute('stop-color', col));
-
-            const dialStops = document.getElementById('dialSunburst').querySelectorAll('stop');
-            selected.dial.forEach((col, i) => dialStops[i].setAttribute('stop-color', col));
-
-            document.getElementById('dial-brand-text').setAttribute('fill', selected.brand);
-
-            document.querySelectorAll('.finish-pill').forEach(pill => {
-                pill.className = 'finish-pill px-3 py-2.5 rounded-2xl border border-cardBorder bg-cream/70 hover:bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left';
+        function updateBirthdayName(val) {
+            const clean = (val || '').trim() || 'Developer';
+            document.getElementById('birthday-name-display').textContent = clean;
+            document.querySelectorAll('.wisdom-name-display').forEach(el => {
+                el.textContent = clean;
             });
-            const activePill = document.getElementById(`finish-${finishKey}`);
-            if (activePill) {
-                activePill.className = 'finish-pill px-3 py-2.5 rounded-2xl border-2 border-roseGold bg-cream text-xs font-semibold text-charcoal flex items-center gap-2 transition text-left shadow-2xs';
-            }
+        }
 
-            if (isWatchFlipped) {
-                toggleWatchFlip();
+        /* =========================================================
+           2. PURE HTML5 CANVAS CONFETTI (ZERO DEPENDENCIES)
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function fireBigConfetti() {
+            const colors = ['#FF7E5F', '#FFD166', '#2CC092', '#0EA5E9', '#FF9E7D'];
+            for (let i = 0; i < 90; i++) {
+                const fromLeft = i % 2 === 0;
+                confettiPieces.push({
+                    x: fromLeft ? 20 : confettiCanvas.width - 20,
+                    y: confettiCanvas.height * 0.65,
+                    vx: (fromLeft ? 1 : -1) * (3 + Math.random() * 8),
+                    vy: -(6 + Math.random() * 10),
+                    size: 5 + Math.random() * 6,
+                    color: colors[i % colors.length],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    alpha: 1
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.25;
+                p.rot += p.vRot;
+                p.alpha -= 0.008;
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(0, p.alpha);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                cCtx.restore();
+            });
+            confettiPieces = confettiPieces.filter(p => p.alpha > 0 && p.y < confettiCanvas.height + 20);
+            if (confettiPieces.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+                cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
             }
         }
 
-        function copyGiftCardNote() {
-            const customWish = document.getElementById('wish-note-textarea').value.trim();
-            const fullCardText = `🎂🎁 Happy Birthday Pooja! 😊🎉✨\n\n🤟 Sign Language (${signMode}): HAPPY BIRTHDAY POOJA 😊\n"${customWish}"\n\n⌚ Birthday Gift: POOJA • EDITION Wrist Watch\nBack Engraving: "Happy Birthday Pooja 🎂😊 • Every Moment Shines ✨ • Best Wishes Always 🌟🎉"`;
-            copyTextFallback(fullCardText, 'page2-copy-feedback', 'Copied gift card note for Pooja! ⌚🎁😊');
-        }
+        /* =========================================================
+           3. CAKE STAGE: CANDLES, SLICING & ./song.mp3
+           ========================================================= */
+        let candlesLit = true;
+        const cakeAudio = document.getElementById('cake-audio');
+        const cakeStatus = document.getElementById('cake-song-status');
+        const cakePlayBtn = document.getElementById('cake-play-toggle');
+        const cakeMuteBtn = document.getElementById('cake-mute-toggle');
+        const cakeStatusLine = document.getElementById('cake-status-line');
 
-        // =========================================================================
-        // 5. LIVE REAL-TIME CLOCK SYNC (ANALOG + DIGITAL)
-        // =========================================================================
-        function syncRealTimeClock() {
-            const now = new Date();
-            const sec = now.getSeconds();
-            const min = now.getMinutes();
-            const hr = now.getHours() % 12;
-
-            const secAngle = sec * 6;
-            const minAngle = min * 6 + sec * 0.1;
-            const hrAngle = hr * 30 + min * 0.5;
-
-            const hourEl = document.getElementById('analog-hour');
-            const minEl = document.getElementById('analog-minute');
-            const secEl = document.getElementById('analog-second');
-            const digitalEl = document.getElementById('digital-clock-readout');
-            const dateEl = document.getElementById('watch-date-text');
-
-            if (hourEl && minEl && secEl) {
-                hourEl.setAttribute('transform', `rotate(${hrAngle} 130 180)`);
-                minEl.setAttribute('transform', `rotate(${minAngle} 130 180)`);
-                secEl.setAttribute('transform', `rotate(${secAngle} 130 180)`);
-            }
-
-            if (digitalEl) {
-                digitalEl.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-            }
-
-            if (dateEl) {
-                const day = now.getDate();
-                const month = now.toLocaleString('en-US', { month: 'short' }).toUpperCase();
-                dateEl.textContent = `${day} ${month}`;
-            }
-        }
-
-        // =========================================================================
-        // 6. CELEBRATION CONFETTI & CLIPBOARD UTILITIES
-        // =========================================================================
-        function launchConfetti() {
-            const symbols = ['🎂', '🎉', '✨', '🌟', '😊', '👯‍♀️', '⌚', '🎁'];
-            const count = 28;
-
-            for (let i = 0; i < count; i++) {
-                const el = document.createElement('span');
-                el.className = 'confetti-piece';
-                el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-                el.style.left = `${Math.random() * 96}vw`;
-                el.style.fontSize = `${16 + Math.random() * 14}px`;
-                el.style.animationDuration = `${2.2 + Math.random() * 1.8}s`;
-                el.style.animationDelay = `${Math.random() * 0.35}s`;
-                document.body.appendChild(el);
-
-                setTimeout(() => {
-                    el.remove();
-                }, 4400);
-            }
-        }
-
-        function showTemporaryStatus(elementId, message) {
-            const el = document.getElementById(elementId);
-            if (!el) return;
-            el.textContent = message;
-            setTimeout(() => {
-                el.textContent = '';
-            }, 3400);
-        }
-
-        function copyTextFallback(text, statusId, successMsg) {
-            const tempArea = document.createElement('textarea');
-            tempArea.value = text;
-            tempArea.style.position = 'fixed';
-            tempArea.style.opacity = '0';
-            document.body.appendChild(tempArea);
-            tempArea.select();
-
-            try {
-                document.execCommand('copy');
-                showTemporaryStatus(statusId, successMsg);
-                launchConfetti();
-            } catch (err) {
-                console.error('Copy failed:', err);
-            } finally {
-                document.body.removeChild(tempArea);
-            }
-        }
-
-        // =========================================================================
-        // 7. INITIALIZE ON LOAD
-        // =========================================================================
-        window.addEventListener('DOMContentLoaded', () => {
-            buildPhraseStrip();
-            renderSignLetter(0);
-            startPhraseLoop(false);
-            syncRealTimeClock();
-            setInterval(syncRealTimeClock, 1000);
-            setTimeout(launchConfetti, 450);
+        cakeAudio.addEventListener('error', () => {
+            cakeStatus.textContent = 'Add "song.mp3" in the GitHub folder to enable audio.';
+            cakePlayBtn.textContent = '⚠️ Missing';
         });
+        cakeAudio.addEventListener('play', () => {
+            cakePlayBtn.textContent = '⏸ Pause';
+            cakeStatus.textContent = 'Playing ./song.mp3 🎶';
+        });
+        cakeAudio.addEventListener('pause', () => {
+            cakePlayBtn.textContent = '▶️ Play';
+        });
+
+        function toggleCakeSong() {
+            if (cakeAudio.paused) {
+                cakeAudio.play().catch(() => {
+                    cakeStatus.textContent = 'Place "song.mp3" in the same folder and tap Play.';
+                });
+            } else {
+                cakeAudio.pause();
+            }
+        }
+
+        function toggleCakeMute() {
+            cakeAudio.muted = !cakeAudio.muted;
+            cakeMuteBtn.textContent = cakeAudio.muted ? '🔇 Unmute' : '🔊 Mute';
+        }
+
+        function blowOutCandles() {
+            if (!candlesLit) return;
+            candlesLit = false;
+
+            const boy = document.getElementById('birthday-boy');
+            boy.classList.add('boy-leaning');
+            document.getElementById('boy-mouth-smile').setAttribute('opacity', '0');
+            document.getElementById('boy-mouth-blow').setAttribute('opacity', '1');
+
+            const puffBox = document.getElementById('air-puff-container');
+            puffBox.innerHTML = '';
+            [194, 200, 206].forEach((cx, i) => {
+                const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                c.setAttribute('cx', cx);
+                c.setAttribute('cy', 128 + i * 4);
+                c.setAttribute('r', 4 + i);
+                c.setAttribute('fill', '#E0F2FE');
+                c.classList.add('air-puff');
+                puffBox.appendChild(c);
+            });
+
+            document.querySelectorAll('.candle-flame').forEach(el => el.classList.add('flame-out'));
+
+            const smokeContainer = document.getElementById('smoke-container');
+            smokeContainer.innerHTML = '';
+            [158, 200, 242].forEach(cx => {
+                const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                circle.setAttribute('cx', cx);
+                circle.setAttribute('cy', 52);
+                circle.setAttribute('r', 6);
+                circle.setAttribute('fill', '#C7B8AC');
+                circle.classList.add('smoke');
+                smokeContainer.appendChild(circle);
+            });
+
+            setTimeout(() => {
+                boy.classList.remove('boy-leaning');
+                document.getElementById('boy-mouth-smile').setAttribute('opacity', '1');
+                document.getElementById('boy-mouth-blow').setAttribute('opacity', '0');
+            }, 900);
+
+            cakeStatusLine.textContent = '✨ Wish made! Now tap "Cut the Cake" to slice & play ./song.mp3!';
+        }
+
+        function sliceTheCake() {
+            if (candlesLit) blowOutCandles();
+            document.getElementById('knife-arm').classList.add('knife-cutting');
+            setTimeout(() => {
+                document.getElementById('slice-badge').setAttribute('opacity', '1');
+            }, 300);
+            cakeAudio.currentTime = 0;
+            cakeAudio.play().catch(() => {
+                cakeStatus.textContent = 'Add "song.mp3" in the same GitHub folder to auto-play.';
+            });
+            const name = document.getElementById('birthday-name-display').textContent;
+            cakeStatusLine.textContent = '🍰 Cheers, ' + name + '! Cake sliced — sweetest year ahead!';
+            fireBigConfetti();
+        }
+
+        function resetCake() {
+            candlesLit = true;
+            document.getElementById('knife-arm').classList.remove('knife-cutting');
+            document.getElementById('birthday-boy').classList.remove('boy-leaning');
+            document.getElementById('boy-mouth-smile').setAttribute('opacity', '1');
+            document.getElementById('boy-mouth-blow').setAttribute('opacity', '0');
+            document.querySelectorAll('.candle-flame').forEach(el => el.classList.remove('flame-out'));
+            document.getElementById('smoke-container').innerHTML = '';
+            document.getElementById('air-puff-container').innerHTML = '';
+            document.getElementById('slice-badge').setAttribute('opacity', '0');
+            cakeStatusLine.textContent = 'Make a wish, blow out the candles, and cut the cake to play ./song.mp3!';
+            cakeAudio.pause();
+            cakeAudio.currentTime = 0;
+        }
+
+        /* =========================================================
+           4. DANCE ZONE: 4 HUMAN DANCERS & DJ BOOTH
+           ========================================================= */
+        let beatBoosted = false;
+        const partyStage = document.getElementById('party-stage');
+        const audioEl = document.getElementById('party-audio');
+        const eqContainer = document.getElementById('eq-container');
+        const songDropdown = document.getElementById('song-dropdown');
+        const djPlayPauseBtn = document.getElementById('dj-play-pause-btn');
+
+        let playlist = [
+            { name: 'song.mp3 (GitHub Default)', url: './song.mp3', isRemote: true }
+        ];
+        let currentTrackIndex = 0;
+
+        function renderSongDropdown() {
+            songDropdown.innerHTML = '';
+            playlist.forEach((track, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = (track.isRemote ? '🎵 ' : '🎧 ') + track.name;
+                if (idx === currentTrackIndex) opt.selected = true;
+                songDropdown.appendChild(opt);
+            });
+        }
+
+        function syncDanceState() {
+            const isPlaying = !audioEl.paused && !audioEl.ended;
+            if (isPlaying || beatBoosted) {
+                partyStage.classList.add('dancing');
+                eqContainer.classList.remove('eq-paused');
+                document.getElementById('crew-mood-text').textContent = beatBoosted ? 'OVERCLOCKED! 🔥' : 'Dancing! 🕺';
+            } else {
+                partyStage.classList.remove('dancing');
+                eqContainer.classList.add('eq-paused');
+                document.getElementById('crew-mood-text').textContent = 'Ready to Dance';
+            }
+        }
+
+        function toggleBoostBeat() {
+            beatBoosted = !beatBoosted;
+            document.getElementById('boost-status').textContent = beatBoosted ? 'ON' : 'OFF';
+            partyStage.classList.toggle('boost-beat', beatBoosted);
+            if (beatBoosted) fireBigConfetti();
+            syncDanceState();
+        }
+
+        audioEl.addEventListener('play', () => {
+            djPlayPauseBtn.textContent = '⏸';
+            syncDanceState();
+        });
+        audioEl.addEventListener('pause', () => {
+            djPlayPauseBtn.textContent = '▶';
+            syncDanceState();
+        });
+        audioEl.addEventListener('ended', () => nextTrack());
+
+        function handleFileSelection(fileList) {
+            const files = Array.from(fileList).filter(f =>
+                f.type.startsWith('audio/') || /\.(mp3|wav|ogg|m4a|aac|flac)$/i.test(f.name)
+            );
+            const note = document.getElementById('github-song-note');
+            if (!files.length) {
+                note.textContent = 'No supported audio files found (.mp3, .wav, .ogg, .m4a, .aac, .flac).';
+                return;
+            }
+            playlist = files.map(f => ({
+                name: f.name.replace(/\.[^/.]+$/, ''),
+                url: URL.createObjectURL(f),
+                isRemote: false
+            }));
+            currentTrackIndex = 0;
+            renderSongDropdown();
+            note.textContent = 'Loaded ' + playlist.length + ' track(s) into dropdown.';
+            playTrack(0);
+        }
+
+        function selectTrackFromDropdown(indexStr) {
+            const idx = parseInt(indexStr, 10);
+            if (!Number.isNaN(idx) && idx >= 0 && idx < playlist.length) {
+                playTrack(idx);
+            }
+        }
+
+        function playTrack(index) {
+            if (!playlist.length) return;
+            currentTrackIndex = index;
+            const track = playlist[index];
+            audioEl.src = track.url;
+            songDropdown.value = String(index);
+            document.getElementById('now-playing-title').textContent = track.name + ' (' + (index + 1) + '/' + playlist.length + ')';
+            audioEl.play().catch(() => {
+                if (track.isRemote) {
+                    document.getElementById('github-song-note').textContent = 'Make sure "' + track.url + '" exists in your GitHub folder and tap Play.';
+                }
+            });
+        }
+
+        function togglePartyPlayPause() {
+            if (!audioEl.src) {
+                playTrack(currentTrackIndex);
+                return;
+            }
+            if (audioEl.paused) {
+                audioEl.play().catch(() => {});
+            } else {
+                audioEl.pause();
+            }
+        }
+
+        function nextTrack() {
+            if (!playlist.length) return;
+            playTrack((currentTrackIndex + 1) % playlist.length);
+        }
+
+        function prevTrack() {
+            if (!playlist.length) return;
+            playTrack((currentTrackIndex - 1 + playlist.length) % playlist.length);
+        }
+
+        function addGithubSongToDropdown() {
+            const input = document.getElementById('party-song-filename');
+            const note = document.getElementById('github-song-note');
+            const fileName = (input.value || '').trim();
+            if (!fileName) {
+                note.textContent = 'Enter a song filename first (e.g. party.mp3).';
+                return;
+            }
+            const path = (fileName.startsWith('./') || fileName.startsWith('http')) ? fileName : './' + fileName;
+            playlist.push({ name: fileName, url: path, isRemote: true });
+            const newIdx = playlist.length - 1;
+            input.value = '';
+            renderSongDropdown();
+            note.textContent = 'Added "' + fileName + '" to dropdown.';
+            playTrack(newIdx);
+        }
+
+        // Initial dropdown render
+        renderSongDropdown();
     </script>
 </body>
 </html>
