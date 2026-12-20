@@ -1235,7 +1235,7 @@
         </section>
 
         <!-- ========================================= -->
-        <!-- SECTION 2: CAKE STAGE (ALL IN ONE SCREEN) -->
+        <!-- SECTION 2: CAKE STAGE (./song.mp3)        -->
         <!-- ========================================= -->
         <section id="stage-cake" class="stage-section">
             <div class="cake-card">
@@ -1359,6 +1359,7 @@
 
         <!-- ========================================= -->
         <!-- SECTION 3: DANCE ZONE (4 HUMAN DANCERS)   -->
+        <!-- Default song: kiravale-party-music-593698.mp3 -->
         <!-- ========================================= -->
         <section id="stage-dance" class="stage-section">
             <div id="party-stage" class="party-stage">
@@ -1405,12 +1406,10 @@
                                     <rect x="49" y="50" width="12" height="12" rx="4" fill="#F1C29B"/>
                                     <circle cx="55" cy="34" r="20" fill="#F6CCA6"/>
                                     <path d="M35 30 C35 12, 75 12, 75 30 C69 20, 41 20, 35 30 Z" fill="#3B2A20"/>
-                                    <!-- Clean natural eyebrows & eyes -->
                                     <path d="M43 27 Q47 24 51 27" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <path d="M59 27 Q63 24 67 27" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <circle cx="47" cy="32" r="2.3" fill="#2D1E15"/>
                                     <circle cx="63" cy="32" r="2.3" fill="#2D1E15"/>
-                                    <!-- Full neat beard -->
                                     <path d="M36 37 C36 52, 46 58, 55 58 C64 58, 74 52, 74 37 C68 42, 62 45, 55 45 C48 45, 42 42, 36 37 Z" fill="#3B2A20"/>
                                     <path d="M49 44 Q55 49 61 44" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
                                 </g>
@@ -1444,7 +1443,6 @@
                                     <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
                                     <circle cx="55" cy="35" r="19" fill="#F6CCA6"/>
                                     <path d="M36 31 C36 14, 74 14, 74 31 C68 22, 42 22, 36 31 Z" fill="#2D1E15"/>
-                                    <!-- Clean natural eyebrows & friendly eyes (NO glasses) -->
                                     <path d="M43 28 Q47 25 51 28" stroke="#2D1E15" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <path d="M59 28 Q63 25 67 28" stroke="#2D1E15" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <circle cx="47" cy="34" r="2.4" fill="#2D1E15"/>
@@ -1484,7 +1482,6 @@
                                     <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
                                     <circle cx="55" cy="35" r="18.5" fill="#F6CCA6"/>
                                     <path d="M36 32 C38 12, 72 10, 74 32 C68 20, 44 20, 36 32 Z" fill="#1E293B"/>
-                                    <!-- Clean natural eyebrows & friendly eyes -->
                                     <path d="M44 29 Q48 26 52 29" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <path d="M58 29 Q62 26 66 29" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <circle cx="48" cy="35" r="2.3" fill="#2D1E15"/>
@@ -1524,7 +1521,6 @@
                                     <rect x="49" y="51" width="12" height="12" rx="4" fill="#F1C29B"/>
                                     <circle cx="55" cy="35" r="19" fill="#F6CCA6"/>
                                     <path d="M36 30 C37 13, 73 13, 74 30 C67 22, 43 22, 36 30 Z" fill="#3B2A20"/>
-                                    <!-- Clean natural eyebrows & friendly eyes -->
                                     <path d="M43 28 Q47 25 51 28" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <path d="M59 28 Q63 25 67 28" stroke="#3B2A20" stroke-width="2" fill="none" stroke-linecap="round"/>
                                     <circle cx="47" cy="34" r="2.3" fill="#2D1E15"/>
@@ -1573,7 +1569,7 @@
                             <button class="t-btn" onclick="nextTrack()" title="Next">⏭</button>
                         </div>
                     </div>
-                    <audio id="party-audio" controls></audio>
+                    <audio id="party-audio" src="./kiravale-party-music-593698.mp3" controls></audio>
                     <p id="github-song-note" class="dj-note">Pick a folder or add MP3 filenames from the same GitHub folder as index.html.</p>
                 </div>
             </div>
@@ -1823,6 +1819,7 @@
 
         /* =========================================================
            4. DANCE ZONE: 4 HUMAN DANCERS & DJ BOOTH
+              Default: ./kiravale-party-music-593698.mp3
            ========================================================= */
         let beatBoosted = false;
         const partyStage = document.getElementById('party-stage');
@@ -1958,8 +1955,9 @@
             playTrack(newIdx);
         }
 
-        // Initial dropdown render
+        // Initial dropdown render & link default party song
         renderSongDropdown();
+        audioEl.src = playlist[0].url;
     </script>
 </body>
 </html>
